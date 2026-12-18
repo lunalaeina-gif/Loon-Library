@@ -24,7 +24,7 @@ const books: Book[] = [
     pages: 96,
     color: "peach",
     cover: "THE LITTLE PRINCE",
-    synopsis: "Kisah seorang pangeran kecil yang melakukan perjalanan ke berbagai planet dan bertemu dengan beragam karakter. Melalui perjalanannya, pembaca diajak memahami persahabatan, cinta, kehilangan, dan makna kehidupan."
+    synopsis: 'The Little Prince menceritakan perjalanan seorang pangeran kecil yang berasal dari asteroid B-612. Ia meninggalkan planet kecilnya untuk menjelajahi berbagai planet dan bertemu dengan beragam karakter yang memiliki sifat serta pandangan hidup berbeda. Dalam perjalanannya, ia kemudian tiba di Bumi dan bertemu dengan seorang pilot yang terdampar di tengah gurun Sahara.\n\nMelalui percakapan dan pengalaman mereka, sang pangeran mulai memahami arti persahabatan, kasih sayang, kehilangan, dan tanggung jawab. Kisah ini mengajak pembaca melihat dunia dari sudut pandang yang lebih sederhana, sekaligus mengingatkan bahwa hal-hal paling berharga dalam hidup sering kali tidak terlihat oleh mata, tetapi dapat dirasakan melalui hati.'
   },
   {
     id: 2,
@@ -35,7 +35,7 @@ const books: Book[] = [
     pages: 320,
     color: "green",
     cover: "ATOMIC HABITS",
-    synopsis: "Buku tentang bagaimana perubahan kecil yang dilakukan secara konsisten dapat membentuk kebiasaan dan memberikan dampak besar dalam kehidupan."
+    synopsis: 'Atomic Habits membahas bagaimana perubahan kecil yang dilakukan secara konsisten dapat membawa dampak besar dalam kehidupan. James Clear menjelaskan bahwa kesuksesan tidak selalu berasal dari perubahan besar, melainkan dari kebiasaan-kebiasaan sederhana yang dilakukan setiap hari.\n\nBuku ini mengajak pembaca memahami bagaimana kebiasaan terbentuk, cara membangun kebiasaan baik, serta mengurangi kebiasaan buruk melalui perubahan lingkungan dan pola pikir. Dengan pendekatan yang praktis, pembaca diajak untuk lebih fokus pada proses dan perkembangan diri daripada hanya mengejar hasil akhir. Pesan utamanya adalah bahwa perubahan kecil yang dilakukan secara terus-menerus dapat membantu seseorang menjadi lebih baik dari waktu ke waktu.'
   },
   {
     id: 3,
@@ -46,7 +46,7 @@ const books: Book[] = [
     pages: 304,
     color: "blue",
     cover: "THE MIDNIGHT LIBRARY",
-    synopsis: "Sebuah perpustakaan misterius yang berisi berbagai kemungkinan kehidupan. Setiap buku menawarkan gambaran tentang pilihan berbeda yang dapat diambil seseorang."
+    synopsis: 'The Midnight Library menceritakan Nora Seed, seorang perempuan yang menemukan dirinya berada di sebuah perpustakaan misterius di antara kehidupan dan kematian. Perpustakaan tersebut menyimpan banyak buku yang masing-masing menggambarkan kehidupan berbeda yang mungkin ia jalani apabila dahulu mengambil keputusan yang berbeda.\n\nDengan bantuan Mrs. Elm, seorang pustakawan yang pernah dikenalnya, Nora diberi kesempatan untuk menjelajahi berbagai kemungkinan hidupnya. Dari setiap pengalaman tersebut, ia mulai memahami tentang penyesalan, pilihan, harapan, dan arti kebahagiaan. Novel ini mengajak pembaca merenungkan bahwa kehidupan tidak harus selalu sempurna untuk menjadi sesuatu yang berharga.'
   },
   {
     id: 4,
@@ -57,7 +57,7 @@ const books: Book[] = [
     pages: 208,
     color: "yellow",
     cover: "IKIGAI",
-    synopsis: "Eksplorasi mengenai konsep ikigai dari Jepang, yaitu alasan seseorang untuk bangun setiap pagi dan menemukan makna dalam kehidupan sehari-hari."
+    synopsis: 'Ikigai membahas konsep kehidupan masyarakat Jepang dalam menemukan alasan untuk bangun setiap pagi dan menjalani hidup dengan penuh makna. Melalui pengamatan terhadap budaya Jepang, khususnya masyarakat Okinawa yang dikenal memiliki angka harapan hidup tinggi, buku ini mengeksplorasi hubungan antara tujuan hidup, kebahagiaan, kesehatan, dan keseimbangan diri.\n\nBuku ini mengajak pembaca menemukan ikigai atau tujuan hidup melalui hal-hal yang disukai, kemampuan yang dimiliki, serta kontribusi yang dapat diberikan kepada orang lain. Selain itu, pembaca diperkenalkan pada kebiasaan sederhana seperti tetap aktif, menjaga hubungan sosial, menikmati proses, dan menjalani hidup dengan penuh kesadaran. Buku ini mengingatkan bahwa kehidupan yang bermakna tidak selalu harus dipenuhi pencapaian besar, tetapi juga dapat ditemukan melalui rutinitas kecil yang memberikan kebahagiaan.'
   },
   {
     id: 5,
@@ -68,7 +68,7 @@ const books: Book[] = [
     pages: 464,
     color: "brown",
     cover: "SAPIENS",
-    synopsis: "Membahas perjalanan panjang sejarah manusia, mulai dari kemunculan Homo sapiens hingga perkembangan masyarakat modern."
+    synopsis: 'Sapiens membahas perjalanan panjang sejarah manusia, mulai dari kemunculan Homo sapiens hingga perkembangan peradaban modern. Yuval Noah Harari mengajak pembaca memahami bagaimana manusia berkembang dan berhasil menjadi spesies yang mendominasi bumi melalui kemampuan berpikir, berkomunikasi, serta bekerja sama dalam kelompok besar.\n\nBuku ini membagi sejarah manusia ke dalam beberapa periode penting, yaitu Revolusi Kognitif, Revolusi Agrikultur, penyatuan umat manusia, dan Revolusi Ilmiah. Melalui pembahasan tersebut, pembaca diajak melihat kembali bagaimana agama, budaya, politik, ekonomi, dan teknologi membentuk kehidupan manusia. Sapiens menawarkan sudut pandang menarik tentang asal-usul peradaban sekaligus mengajak pembaca mempertanyakan berbagai hal yang selama ini dianggap biasa dalam kehidupan manusia.'
   },
   {
     id: 6,
@@ -79,7 +79,7 @@ const books: Book[] = [
     pages: 272,
     color: "pink",
     cover: "BEFORE THE COFFEE GETS COLD",
-    synopsis: "Di sebuah kafe kecil di Tokyo, pengunjung memiliki kesempatan untuk melakukan perjalanan ke masa lalu dengan sejumlah aturan khusus."
+    synopsis: 'Before the Coffee Gets Cold menceritakan sebuah kafe kecil di Tokyo yang memiliki keunikan karena pengunjungnya dapat melakukan perjalanan ke masa lalu. Namun, terdapat aturan khusus yang harus dipatuhi, salah satunya adalah mereka harus kembali sebelum kopi yang disajikan menjadi dingin.\n\nMelalui empat kisah berbeda, pembaca diajak mengikuti perjalanan beberapa pengunjung yang ingin bertemu kembali dengan seseorang dari masa lalu, menyampaikan perasaan yang belum sempat diungkapkan, atau memperbaiki hubungan yang pernah renggang. Setiap perjalanan menghadirkan pelajaran tentang cinta, kehilangan, keluarga, dan penerimaan. Novel ini mengingatkan bahwa meskipun masa lalu tidak dapat diubah, seseorang tetap memiliki kesempatan untuk mengubah cara mereka memandang masa kini dan masa depan.'
   },
   {
     id: 7,
@@ -162,6 +162,24 @@ type Activity = {
   action: string;
 };
 
+type Resensi = {
+  bookId: number;
+  summary: string;
+  strengths: string;
+  weaknesses: string;
+  conclusion: string;
+  date: string;
+};
+
+type JournalEntry = {
+  id: number;
+  bookId: number;
+  date: string;
+  pagesRead: number;
+  note: string;
+  quote: string;
+};
+
 const categories = [
   "All Books", "Fiction", "Self Growth", "Lifestyle",
   "Knowledge", "Biography"
@@ -184,9 +202,18 @@ export default function Home() {
   const [progress, setProgress] = useState<Record<number, number>>({});
   const [history, setHistory] = useState<Activity[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [resensi, setResensi] = useState<Resensi[]>([]);
+  const [journal, setJournal] = useState<JournalEntry[]>([]);
   const [goal, setGoal] = useState(12);
   const [reviewText, setReviewText] = useState("");
   const [rating, setRating] = useState(5);
+  const [resensiSummary, setResensiSummary] = useState("");
+  const [resensiStrengths, setResensiStrengths] = useState("");
+  const [resensiWeaknesses, setResensiWeaknesses] = useState("");
+  const [resensiConclusion, setResensiConclusion] = useState("");
+  const [journalPages, setJournalPages] = useState(0);
+  const [journalNote, setJournalNote] = useState("");
+  const [journalQuote, setJournalQuote] = useState("");
 
   useEffect(() => {
     try {
@@ -198,9 +225,24 @@ export default function Home() {
         setReadingList(data.readingList ?? []);
         setCompleted(data.completed ?? []);
         setReading(data.reading ?? null);
-        setProgress(data.progress ?? {});
+        const savedProgress = data.progress ?? {};
+        // Migrasi satu kali dari format persen versi lama ke jumlah halaman.
+        const migratedProgress: Record<number, number> = {};
+        Object.entries(savedProgress).forEach(([id, value]) => {
+          const book = books.find((item) => item.id === Number(id));
+          const numericValue = Number(value);
+          const pageValue = data.progressUnit === "pages"
+            ? numericValue
+            : (numericValue / 100) * (book?.pages ?? 0);
+          migratedProgress[Number(id)] = book
+            ? Math.min(book.pages, Math.max(0, Math.round(pageValue)))
+            : 0;
+        });
+        setProgress(migratedProgress);
         setHistory(data.history ?? []);
         setReviews(data.reviews ?? []);
+        setResensi(data.resensi ?? []);
+        setJournal(data.journal ?? []);
         setGoal(data.goal ?? 12);
       }
     } catch {
@@ -216,12 +258,12 @@ export default function Home() {
       STORAGE_KEY,
       JSON.stringify({
         library, favorites, readingList, completed,
-        reading, progress, history, reviews, goal
+        reading, progress, progressUnit: "pages", history, reviews, resensi, journal, goal
       })
     );
   }, [
     loaded, library, favorites, readingList, completed,
-    reading, progress, history, reviews, goal
+    reading, progress, history, reviews, resensi, journal, goal
   ]);
 
   const filteredBooks = books.filter((book) => {
@@ -289,7 +331,7 @@ export default function Home() {
     setCompleted((old) =>
       old.includes(id) ? old : [...old, id]
     );
-    setProgress((old) => ({ ...old, [id]: 100 }));
+    setProgress((old) => ({ ...old, [id]: books.find((book) => book.id === id)?.pages ?? 0 }));
     setReading(null);
     record(id, "Menyelesaikan buku");
   }
@@ -312,6 +354,58 @@ export default function Home() {
     setRating(5);
     setSelectedBook(null);
     setPage("Reviews");
+  }
+
+  function saveResensi(id: number) {
+    if (!resensiSummary.trim() || !resensiStrengths.trim() ||
+        !resensiWeaknesses.trim() || !resensiConclusion.trim()) return;
+
+    setResensi((old) => [
+      {
+        bookId: id,
+        summary: resensiSummary,
+        strengths: resensiStrengths,
+        weaknesses: resensiWeaknesses,
+        conclusion: resensiConclusion,
+        date: new Date().toLocaleDateString("id-ID")
+      },
+      ...old.filter((item) => item.bookId !== id)
+    ]);
+    record(id, "Menulis resensi buku");
+    setResensiSummary("");
+    setResensiStrengths("");
+    setResensiWeaknesses("");
+    setResensiConclusion("");
+    setSelectedBook(null);
+    setPage("Resensi");
+  }
+
+  function saveJournal(id: number) {
+    if (!journalNote.trim() && !journalQuote.trim()) return;
+    const entry: JournalEntry = {
+      id: Date.now(),
+      bookId: id,
+      date: new Date().toLocaleDateString("id-ID"),
+      pagesRead: Math.max(0, Math.min(
+        books.find((book) => book.id === id)?.pages ?? 0,
+        journalPages
+      )),
+      note: journalNote,
+      quote: journalQuote
+    };
+    setJournal((old) => [entry, ...old]);
+    if (entry.pagesRead > 0) {
+      setProgress((old) => ({
+        ...old,
+        [id]: Math.max(old[id] ?? 0, entry.pagesRead)
+      }));
+    }
+    record(id, "Menambahkan catatan reading journal");
+    setJournalPages(0);
+    setJournalNote("");
+    setJournalQuote("");
+    setSelectedBook(null);
+    setPage("Reading Journal");
   }
 
   function openPage(name: string) {
@@ -396,7 +490,9 @@ export default function Home() {
             ["Completed", "✓"],
             ["Reading Tracker", "▥"],
             ["Reading History", "↺"],
-            ["Reviews", "✎"]
+            ["Reviews", "✎"],
+            ["Resensi", "▧"],
+            ["Reading Journal", "✧"]
           ].map(([name, icon]) => (
             <button
               key={name}
@@ -487,7 +583,8 @@ export default function Home() {
           )}
 
           {page !== "Discover" && page !== "Reading Tracker" &&
-            page !== "Reading History" && page !== "Reviews" && (
+            page !== "Reading History" && page !== "Reviews" &&
+            page !== "Resensi" && page !== "Reading Journal" && (
             <section className="collection-section internal-page">
               <span className="eyebrow">YOUR PERSONAL READING SPACE</span>
               <h2>{page === "My Library" ? "My little library." : page}</h2>
@@ -564,19 +661,23 @@ export default function Home() {
                   <span className="eyebrow">CURRENTLY READING</span>
                   <h3>{currentBook.title}</h3>
                   <p>{currentBook.author} · {currentBook.pages} pages</p>
-                  <label>Reading progress: {progress[currentBook.id] ?? 0}%</label>
-                  <input
-                    type="range"
-                    min="0"
-                    max="100"
-                    value={progress[currentBook.id] ?? 0}
-                    onChange={(e) =>
-                      setProgress((old) => ({
-                        ...old,
-                        [currentBook.id]: Number(e.target.value)
-                      }))
-                    }
-                  />
+                  <label>
+                    Halaman terakhir yang dibaca
+                    <input
+                      type="number"
+                      min="0"
+                      max={currentBook.pages}
+                      value={progress[currentBook.id] ?? 0}
+                      onChange={(e) => {
+                        const pages = Math.min(currentBook.pages, Math.max(0, Number(e.target.value) || 0));
+                        setProgress((old) => ({ ...old, [currentBook.id]: pages }));
+                      }}
+                    />
+                  </label>
+                  <p className="progress-percent">
+                    {Math.round(((progress[currentBook.id] ?? 0) / currentBook.pages) * 100)}% selesai
+                    · {progress[currentBook.id] ?? 0} dari {currentBook.pages} halaman
+                  </p>
                   <button
                     className="primary-button"
                     onClick={() => finishReading(currentBook.id)}
@@ -654,6 +755,61 @@ export default function Home() {
               )}
             </section>
           )}
+
+          {page === "Resensi" && (
+            <section className="collection-section internal-page">
+              <span className="eyebrow">READING REFLECTIONS</span>
+              <h2>Resensi <em>buku.</em></h2>
+              <p className="internal-description">Kumpulan resensi dengan ringkasan, kelebihan, kekurangan, dan kesimpulan setiap buku.</p>
+              {resensi.length ? resensi.map((item) => {
+                const book = getBook(item.bookId);
+                if (!book) return null;
+                return (
+                  <article className="review-item" key={item.bookId}>
+                    <span>{book.category} · {item.date}</span>
+                    <h3>{book.title}</h3>
+                    <p><strong>Ringkasan:</strong> {item.summary}</p>
+                    <p><strong>Kelebihan:</strong> {item.strengths}</p>
+                    <p><strong>Kekurangan:</strong> {item.weaknesses}</p>
+                    <p><strong>Kesimpulan:</strong> {item.conclusion}</p>
+                    <button onClick={() => setSelectedBook(book)}>Buka buku ↗</button>
+                  </article>
+                );
+              }) : (
+                <div className="empty-state">
+                  <h3>Belum ada resensi.</h3>
+                  <p>Pilih buku dari Discover, lalu isi formulir resensi.</p>
+                  <button className="primary-button" onClick={() => openPage("Discover")}>Pilih buku →</button>
+                </div>
+              )}
+            </section>
+          )}
+
+          {page === "Reading Journal" && (
+            <section className="collection-section internal-page">
+              <span className="eyebrow">NOTES FROM YOUR READING JOURNEY</span>
+              <h2>Reading <em>journal.</em></h2>
+              <p className="internal-description">Catatan pribadi tentang bagian yang dibaca, kutipan favorit, dan hal yang kamu pikirkan.</p>
+              {journal.length ? journal.map((entry) => {
+                const book = getBook(entry.bookId);
+                if (!book) return null;
+                return (
+                  <article className="review-item" key={entry.id}>
+                    <span>{entry.date} · {book.title}</span>
+                    {entry.pagesRead > 0 && <p>Progress sampai halaman {entry.pagesRead} dari {book.pages}.</p>}
+                    {entry.quote && <p><strong>Kutipan:</strong> “{entry.quote}”</p>}
+                    {entry.note && <p>{entry.note}</p>}
+                  </article>
+                );
+              }) : (
+                <div className="empty-state">
+                  <h3>Jurnalmu masih kosong.</h3>
+                  <p>Buka detail buku untuk menambahkan catatan membaca pertamamu.</p>
+                  <button className="primary-button" onClick={() => openPage("Discover")}>Temukan buku →</button>
+                </div>
+              )}
+            </section>
+          )}
         </div>
       </div>
 
@@ -703,6 +859,12 @@ export default function Home() {
 
               <h3>Synopsis</h3>
               <p className="synopsis">{selectedBook.synopsis}</p>
+              {reading === selectedBook.id && (
+                <p className="progress-percent">
+                  Progress membaca: {Math.round(((progress[selectedBook.id] ?? 0) / selectedBook.pages) * 100)}%
+                  ({progress[selectedBook.id] ?? 0}/{selectedBook.pages} halaman)
+                </p>
+              )}
 
               <div className="modal-actions">
                 <button className="primary-button" onClick={() => addToLibrary(selectedBook.id)}>
@@ -753,6 +915,45 @@ export default function Home() {
                   Save Review →
                 </button>
               </div>
+
+              <div className="review-form">
+                <h3>Write a structured resensi</h3>
+                <p>Tulis resensi dengan empat bagian agar pendapatmu lebih terarah.</p>
+                <textarea value={resensiSummary} onChange={(e) => setResensiSummary(e.target.value)} placeholder="Ringkasan isi buku..." rows={3} />
+                <textarea value={resensiStrengths} onChange={(e) => setResensiStrengths(e.target.value)} placeholder="Kelebihan buku..." rows={2} />
+                <textarea value={resensiWeaknesses} onChange={(e) => setResensiWeaknesses(e.target.value)} placeholder="Kekurangan buku..." rows={2} />
+                <textarea value={resensiConclusion} onChange={(e) => setResensiConclusion(e.target.value)} placeholder="Kesimpulan dan rekomendasi..." rows={2} />
+                <button
+                  className="primary-button"
+                  disabled={!resensiSummary.trim() || !resensiStrengths.trim() || !resensiWeaknesses.trim() || !resensiConclusion.trim()}
+                  onClick={() => saveResensi(selectedBook.id)}
+                >
+                  Save Resensi →
+                </button>
+              </div>
+
+              <div className="review-form">
+                <h3>Reading journal</h3>
+                <p>Simpan catatan pribadi selama membaca buku ini.</p>
+                <label>Halaman terakhir yang dibaca</label>
+                <input
+                  type="number"
+                  min="0"
+                  max={selectedBook.pages}
+                  value={journalPages}
+                  onChange={(e) => setJournalPages(Math.min(selectedBook.pages, Math.max(0, Number(e.target.value) || 0)))}
+                  placeholder={`0–${selectedBook.pages}`}
+                />
+                <textarea value={journalQuote} onChange={(e) => setJournalQuote(e.target.value)} placeholder="Kutipan atau bagian yang menarik (opsional)..." rows={2} />
+                <textarea value={journalNote} onChange={(e) => setJournalNote(e.target.value)} placeholder="Apa yang kamu pikirkan setelah membaca bagian ini?..." rows={4} />
+                <button
+                  className="primary-button"
+                  disabled={!journalNote.trim() && !journalQuote.trim()}
+                  onClick={() => saveJournal(selectedBook.id)}
+                >
+                  Save Journal Entry →
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -797,4 +998,59 @@ function BookFilters({
       </div>
     </>
   );
+}
+/* ===== LOON LIBRARY FIXES: BOOK CLICK + READING PROGRESS ===== */
+.book-card {
+  cursor: pointer;
+}
+
+.book-card:focus-visible {
+  outline: 2px solid #68836c;
+  outline-offset: 5px;
+}
+
+.book-progress-editor input[type="number"] {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  margin: 8px 0 15px;
+  padding: 11px 12px;
+  border: 1px solid #d9ddd1;
+  background: #fff;
+  color: #355440;
+  font: inherit;
+  font-size: 12px;
+  outline-color: #8eaa91;
+}
+
+.book-progress-editor .goal-bar {
+  margin: 12px 0 18px;
+}
+
+.book-progress-editor .secondary-button {
+  margin-top: 8px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.review-form input[type="number"] {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  margin: 8px 0 15px;
+  padding: 11px 12px;
+  border: 1px solid #deded3;
+  background: #fff;
+  font: inherit;
+  font-size: 11px;
+  outline-color: #8eaa91;
+}
+
+.review-form label {
+  display: block;
+  margin: 12px 0 7px;
+  color: #777d72;
+  font-size: 10px;
 }
