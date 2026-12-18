@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 type Book = {
   id: number;
@@ -9,9 +10,31 @@ type Book = {
   category: string;
   year: number;
   pages: number;
-  color: string;
-  cover: string;
   synopsis: string;
+  cover: string;
+};
+
+type Review = {
+  rating: number;
+  text: string;
+  date: string;
+};
+
+type JournalEntry = {
+  text: string;
+  date: string;
+};
+
+type AppData = {
+  library: number[];
+  favorites: number[];
+  readingList: number[];
+  completed: number[];
+  progress: Record<number, number>;
+  reviews: Record<number, Review>;
+  resensi: Record<number, string>;
+  journal: Record<number, JournalEntry[]>;
+  history: { bookId: number; date: string; action: string }[];
 };
 
 const books: Book[] = [
@@ -22,20 +45,20 @@ const books: Book[] = [
     category: "Fiction",
     year: 1943,
     pages: 96,
-    color: "peach",
-    cover: "THE LITTLE PRINCE",
-    synopsis: 'The Little Prince menceritakan perjalanan seorang pangeran kecil yang berasal dari asteroid B-612. Ia meninggalkan planet kecilnya untuk menjelajahi berbagai planet dan bertemu dengan beragam karakter yang memiliki sifat serta pandangan hidup berbeda. Dalam perjalanannya, ia kemudian tiba di Bumi dan bertemu dengan seorang pilot yang terdampar di tengah gurun Sahara.\n\nMelalui percakapan dan pengalaman mereka, sang pangeran mulai memahami arti persahabatan, kasih sayang, kehilangan, dan tanggung jawab. Kisah ini mengajak pembaca melihat dunia dari sudut pandang yang lebih sederhana, sekaligus mengingatkan bahwa hal-hal paling berharga dalam hidup sering kali tidak terlihat oleh mata, tetapi dapat dirasakan melalui hati.'
+    synopsis:
+      "The Little Prince menceritakan perjalanan seorang pangeran kecil yang meninggalkan planetnya dan menjelajahi berbagai planet. Dalam perjalanannya, ia bertemu banyak tokoh yang mengajarkannya tentang persahabatan, cinta, kesepian, dan cara memandang kehidupan.",
+    cover: "linear-gradient(145deg, #dce8d3, #a8c49d)",
   },
   {
     id: 2,
     title: "Atomic Habits",
     author: "James Clear",
-    category: "Self Growth",
+    category: "Self Development",
     year: 2018,
     pages: 320,
-    color: "green",
-    cover: "ATOMIC HABITS",
-    synopsis: 'Atomic Habits membahas bagaimana perubahan kecil yang dilakukan secara konsisten dapat membawa dampak besar dalam kehidupan. James Clear menjelaskan bahwa kesuksesan tidak selalu berasal dari perubahan besar, melainkan dari kebiasaan-kebiasaan sederhana yang dilakukan setiap hari.\n\nBuku ini mengajak pembaca memahami bagaimana kebiasaan terbentuk, cara membangun kebiasaan baik, serta mengurangi kebiasaan buruk melalui perubahan lingkungan dan pola pikir. Dengan pendekatan yang praktis, pembaca diajak untuk lebih fokus pada proses dan perkembangan diri daripada hanya mengejar hasil akhir. Pesan utamanya adalah bahwa perubahan kecil yang dilakukan secara terus-menerus dapat membantu seseorang menjadi lebih baik dari waktu ke waktu.'
+    synopsis:
+      "Atomic Habits membahas bagaimana perubahan kecil yang dilakukan secara konsisten dapat menghasilkan perubahan besar. Buku ini menjelaskan cara membangun kebiasaan baik, mengurangi kebiasaan buruk, dan menciptakan sistem yang mendukung perkembangan diri.",
+    cover: "linear-gradient(145deg, #e8d8bd, #c4a77e)",
   },
   {
     id: 3,
@@ -44,31 +67,31 @@ const books: Book[] = [
     category: "Fiction",
     year: 2020,
     pages: 304,
-    color: "blue",
-    cover: "THE MIDNIGHT LIBRARY",
-    synopsis: 'The Midnight Library menceritakan Nora Seed, seorang perempuan yang menemukan dirinya berada di sebuah perpustakaan misterius di antara kehidupan dan kematian. Perpustakaan tersebut menyimpan banyak buku yang masing-masing menggambarkan kehidupan berbeda yang mungkin ia jalani apabila dahulu mengambil keputusan yang berbeda.\n\nDengan bantuan Mrs. Elm, seorang pustakawan yang pernah dikenalnya, Nora diberi kesempatan untuk menjelajahi berbagai kemungkinan hidupnya. Dari setiap pengalaman tersebut, ia mulai memahami tentang penyesalan, pilihan, harapan, dan arti kebahagiaan. Novel ini mengajak pembaca merenungkan bahwa kehidupan tidak harus selalu sempurna untuk menjadi sesuatu yang berharga.'
+    synopsis:
+      "Di antara kehidupan dan kematian, terdapat sebuah perpustakaan yang menyimpan banyak kemungkinan hidup. Setiap buku menawarkan kesempatan untuk melihat bagaimana kehidupan seseorang akan berjalan jika ia mengambil pilihan yang berbeda.",
+    cover: "linear-gradient(145deg, #b8c7d8, #778da8)",
   },
   {
     id: 4,
     title: "Ikigai",
-    author: "Héctor García",
-    category: "Lifestyle",
+    author: "Héctor García & Francesc Miralles",
+    category: "Self Development",
     year: 2016,
     pages: 208,
-    color: "yellow",
-    cover: "IKIGAI",
-    synopsis: 'Ikigai membahas konsep kehidupan masyarakat Jepang dalam menemukan alasan untuk bangun setiap pagi dan menjalani hidup dengan penuh makna. Melalui pengamatan terhadap budaya Jepang, khususnya masyarakat Okinawa yang dikenal memiliki angka harapan hidup tinggi, buku ini mengeksplorasi hubungan antara tujuan hidup, kebahagiaan, kesehatan, dan keseimbangan diri.\n\nBuku ini mengajak pembaca menemukan ikigai atau tujuan hidup melalui hal-hal yang disukai, kemampuan yang dimiliki, serta kontribusi yang dapat diberikan kepada orang lain. Selain itu, pembaca diperkenalkan pada kebiasaan sederhana seperti tetap aktif, menjaga hubungan sosial, menikmati proses, dan menjalani hidup dengan penuh kesadaran. Buku ini mengingatkan bahwa kehidupan yang bermakna tidak selalu harus dipenuhi pencapaian besar, tetapi juga dapat ditemukan melalui rutinitas kecil yang memberikan kebahagiaan.'
+    synopsis:
+      "Ikigai memperkenalkan konsep Jepang tentang alasan seseorang untuk menjalani kehidupan. Buku ini mengajak pembaca memahami keseimbangan, tujuan hidup, kebiasaan sehari-hari, dan hal-hal sederhana yang memberi makna.",
+    cover: "linear-gradient(145deg, #e8c9b7, #c28e78)",
   },
   {
     id: 5,
     title: "Sapiens",
     author: "Yuval Noah Harari",
-    category: "Knowledge",
+    category: "History",
     year: 2011,
-    pages: 464,
-    color: "brown",
-    cover: "SAPIENS",
-    synopsis: 'Sapiens membahas perjalanan panjang sejarah manusia, mulai dari kemunculan Homo sapiens hingga perkembangan peradaban modern. Yuval Noah Harari mengajak pembaca memahami bagaimana manusia berkembang dan berhasil menjadi spesies yang mendominasi bumi melalui kemampuan berpikir, berkomunikasi, serta bekerja sama dalam kelompok besar.\n\nBuku ini membagi sejarah manusia ke dalam beberapa periode penting, yaitu Revolusi Kognitif, Revolusi Agrikultur, penyatuan umat manusia, dan Revolusi Ilmiah. Melalui pembahasan tersebut, pembaca diajak melihat kembali bagaimana agama, budaya, politik, ekonomi, dan teknologi membentuk kehidupan manusia. Sapiens menawarkan sudut pandang menarik tentang asal-usul peradaban sekaligus mengajak pembaca mempertanyakan berbagai hal yang selama ini dianggap biasa dalam kehidupan manusia.'
+    pages: 498,
+    synopsis:
+      "Sapiens mengajak pembaca menelusuri perjalanan panjang manusia, mulai dari masa awal kemunculan Homo sapiens hingga perkembangan masyarakat modern. Buku ini membahas sejarah, budaya, kepercayaan, dan perubahan peradaban.",
+    cover: "linear-gradient(145deg, #d8c7a6, #ad9366)",
   },
   {
     id: 6,
@@ -76,32 +99,32 @@ const books: Book[] = [
     author: "Toshikazu Kawaguchi",
     category: "Fiction",
     year: 2015,
-    pages: 272,
-    color: "pink",
-    cover: "BEFORE THE COFFEE GETS COLD",
-    synopsis: 'Before the Coffee Gets Cold menceritakan sebuah kafe kecil di Tokyo yang memiliki keunikan karena pengunjungnya dapat melakukan perjalanan ke masa lalu. Namun, terdapat aturan khusus yang harus dipatuhi, salah satunya adalah mereka harus kembali sebelum kopi yang disajikan menjadi dingin.\n\nMelalui empat kisah berbeda, pembaca diajak mengikuti perjalanan beberapa pengunjung yang ingin bertemu kembali dengan seseorang dari masa lalu, menyampaikan perasaan yang belum sempat diungkapkan, atau memperbaiki hubungan yang pernah renggang. Setiap perjalanan menghadirkan pelajaran tentang cinta, kehilangan, keluarga, dan penerimaan. Novel ini mengingatkan bahwa meskipun masa lalu tidak dapat diubah, seseorang tetap memiliki kesempatan untuk mengubah cara mereka memandang masa kini dan masa depan.'
+    pages: 213,
+    synopsis:
+      "Di sebuah kafe kecil di Tokyo, pengunjung memiliki kesempatan untuk kembali ke masa lalu dengan sejumlah aturan khusus. Melalui kisah beberapa pengunjung, buku ini membahas hubungan manusia, penyesalan, dan arti menghargai waktu.",
+    cover: "linear-gradient(145deg, #d8c4ad, #aa8b70)",
   },
   {
     id: 7,
     title: "Educated",
     author: "Tara Westover",
-    category: "Biography",
+    category: "Memoir",
     year: 2018,
     pages: 352,
-    color: "blue",
-    cover: "EDUCATED",
-    synopsis: "Memoar tentang perjalanan seorang perempuan dalam memperoleh pendidikan dan menemukan identitas dirinya."
+    synopsis:
+      "Educated merupakan memoar tentang perjalanan Tara Westover memperoleh pendidikan formal setelah tumbuh dalam keluarga yang terisolasi dari masyarakat. Kisahnya menggambarkan pencarian pengetahuan, identitas, dan keberanian menentukan jalan hidup.",
+    cover: "linear-gradient(145deg, #d9d9bd, #a4a785)",
   },
   {
     id: 8,
     title: "The Psychology of Money",
     author: "Morgan Housel",
-    category: "Knowledge",
+    category: "Finance",
     year: 2020,
     pages: 256,
-    color: "green",
-    cover: "THE PSYCHOLOGY OF MONEY",
-    synopsis: "Membahas hubungan antara perilaku manusia, emosi, dan cara seseorang mengambil keputusan keuangan."
+    synopsis:
+      "Buku ini menjelaskan bahwa keputusan keuangan tidak hanya dipengaruhi oleh angka, tetapi juga oleh perilaku dan cara seseorang memandang uang. Melalui berbagai cerita, pembaca diajak memahami risiko, kesabaran, dan pengelolaan keuangan.",
+    cover: "linear-gradient(145deg, #c4d4c9, #819b8b)",
   },
   {
     id: 9,
@@ -110,9 +133,9 @@ const books: Book[] = [
     category: "Fiction",
     year: 2015,
     pages: 400,
-    color: "brown",
-    cover: "PULANG",
-    synopsis: "Novel yang mengikuti perjalanan seorang tokoh dalam menghadapi masa lalu, keluarga, persahabatan, dan pencarian jati diri."
+    synopsis:
+      "Pulang mengikuti perjalanan hidup Bujang, seorang anak dari pedalaman Sumatra yang tumbuh dalam lingkungan keluarga dan dunia yang penuh tantangan. Ceritanya mengangkat keluarga, persahabatan, perjuangan, dan makna pulang.",
+    cover: "linear-gradient(145deg, #c7c4b4, #8c8978)",
   },
   {
     id: 10,
@@ -121,20 +144,20 @@ const books: Book[] = [
     category: "Fiction",
     year: 2017,
     pages: 379,
-    color: "blue",
-    cover: "LAUT BERCERITA",
-    synopsis: "Novel yang mengangkat kisah persahabatan, keluarga, kehilangan, dan ingatan melalui latar sejarah Indonesia."
+    synopsis:
+      "Laut Bercerita menghadirkan kisah tentang persahabatan, keluarga, dan perjuangan sekelompok aktivis mahasiswa pada masa Orde Baru. Novel ini memperlihatkan dampak peristiwa sejarah terhadap kehidupan orang-orang yang mengalaminya.",
+    cover: "linear-gradient(145deg, #a9c5c5, #668c91)",
   },
   {
     id: 11,
     title: "Filosofi Teras",
     author: "Henry Manampiring",
-    category: "Self Growth",
+    category: "Philosophy",
     year: 2018,
     pages: 320,
-    color: "yellow",
-    cover: "FILOSOFI TERAS",
-    synopsis: "Pengantar filsafat Stoisisme dan penerapannya untuk memahami emosi serta menghadapi berbagai situasi kehidupan."
+    synopsis:
+      "Filosofi Teras memperkenalkan filsafat Stoisisme dengan bahasa yang mudah dipahami. Buku ini mengajak pembaca membedakan hal-hal yang dapat dan tidak dapat dikendalikan, serta membangun cara berpikir yang lebih tenang.",
+    cover: "linear-gradient(145deg, #d4d2b8, #a2a080)",
   },
   {
     id: 12,
@@ -143,914 +166,659 @@ const books: Book[] = [
     category: "Fiction",
     year: 2012,
     pages: 337,
-    color: "peach",
-    cover: "A MAN CALLED OVE",
-    synopsis: "Kisah seorang pria yang kehidupannya berubah setelah bertemu dengan para tetangga baru yang tidak terduga."
-  }
+    synopsis:
+      "A Man Called Ove berkisah tentang seorang pria yang dikenal kaku dan sulit didekati. Kehadiran para tetangga baru perlahan mengubah rutinitasnya dan memperlihatkan sisi lain dari hubungan antarmanusia.",
+    cover: "linear-gradient(145deg, #d7c6b8, #aa8d7c)",
+  },
 ];
 
-type Review = {
-  bookId: number;
-  rating: number;
-  text: string;
-  date: string;
+const initialData: AppData = {
+  library: [],
+  favorites: [],
+  readingList: [],
+  completed: [],
+  progress: {},
+  reviews: {},
+  resensi: {},
+  journal: {},
+  history: [],
 };
 
-type Activity = {
-  bookId: number;
-  date: string;
-  action: string;
-};
+const STORAGE_KEY = "loon-library-data-v3";
 
-type Resensi = {
-  bookId: number;
-  summary: string;
-  strengths: string;
-  weaknesses: string;
-  conclusion: string;
-  date: string;
-};
-
-type JournalEntry = {
-  id: number;
-  bookId: number;
-  date: string;
-  pagesRead: number;
-  note: string;
-  quote: string;
-};
-
-const categories = [
-  "All Books", "Fiction", "Self Growth", "Lifestyle",
-  "Knowledge", "Biography"
-];
-
-const STORAGE_KEY = "loon-library-data-v2";
+function today() {
+  return new Date().toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
 
 export default function Home() {
+  const [data, setData] = useState<AppData>(initialData);
   const [loaded, setLoaded] = useState(false);
-  const [page, setPage] = useState("Discover");
+  const [page, setPage] = useState("Home");
   const [selectedBook, setSelectedBook] = useState<Book | null>(null);
-  const [category, setCategory] = useState("All Books");
   const [search, setSearch] = useState("");
-
-  const [library, setLibrary] = useState<number[]>([]);
-  const [favorites, setFavorites] = useState<number[]>([]);
-  const [readingList, setReadingList] = useState<number[]>([]);
-  const [completed, setCompleted] = useState<number[]>([]);
-  const [reading, setReading] = useState<number | null>(null);
-  const [progress, setProgress] = useState<Record<number, number>>({});
-  const [history, setHistory] = useState<Activity[]>([]);
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [resensi, setResensi] = useState<Resensi[]>([]);
-  const [journal, setJournal] = useState<JournalEntry[]>([]);
-  const [goal, setGoal] = useState(12);
+  const [category, setCategory] = useState("All");
+  const [progressInput, setProgressInput] = useState("");
+  const [reviewRating, setReviewRating] = useState("5");
   const [reviewText, setReviewText] = useState("");
-  const [rating, setRating] = useState(5);
-  const [resensiSummary, setResensiSummary] = useState("");
-  const [resensiStrengths, setResensiStrengths] = useState("");
-  const [resensiWeaknesses, setResensiWeaknesses] = useState("");
-  const [resensiConclusion, setResensiConclusion] = useState("");
-  const [journalPages, setJournalPages] = useState(0);
-  const [journalNote, setJournalNote] = useState("");
-  const [journalQuote, setJournalQuote] = useState("");
+  const [resensiText, setResensiText] = useState("");
+  const [journalText, setJournalText] = useState("");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const data = JSON.parse(saved);
-        setLibrary(data.library ?? []);
-        setFavorites(data.favorites ?? []);
-        setReadingList(data.readingList ?? []);
-        setCompleted(data.completed ?? []);
-        setReading(data.reading ?? null);
-        const savedProgress = data.progress ?? {};
-        // Migrasi satu kali dari format persen versi lama ke jumlah halaman.
-        const migratedProgress: Record<number, number> = {};
-        Object.entries(savedProgress).forEach(([id, value]) => {
-          const book = books.find((item) => item.id === Number(id));
-          const numericValue = Number(value);
-          const pageValue = data.progressUnit === "pages"
-            ? numericValue
-            : (numericValue / 100) * (book?.pages ?? 0);
-          migratedProgress[Number(id)] = book
-            ? Math.min(book.pages, Math.max(0, Math.round(pageValue)))
-            : 0;
-        });
-        setProgress(migratedProgress);
-        setHistory(data.history ?? []);
-        setReviews(data.reviews ?? []);
-        setResensi(data.resensi ?? []);
-        setJournal(data.journal ?? []);
-        setGoal(data.goal ?? 12);
+        const parsed = JSON.parse(saved);
+        setData({ ...initialData, ...parsed });
       }
     } catch {
-      console.error("Could not load reading data.");
+      console.warn("Data Loon Library tidak dapat dibaca.");
     }
     setLoaded(true);
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (loaded) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+  }, [data, loaded]);
 
-    localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify({
-        library, favorites, readingList, completed,
-        reading, progress, progressUnit: "pages", history, reviews, resensi, journal, goal
-      })
-    );
-  }, [
-    loaded, library, favorites, readingList, completed,
-    reading, progress, history, reviews, resensi, journal, goal
-  ]);
+  const categories = ["All", ...Array.from(new Set(books.map((b) => b.category)))];
 
-  const filteredBooks = books.filter((book) => {
-    const matchesCategory =
-      category === "All Books" || book.category === category;
+  const visibleBooks = useMemo(() => {
+    let result = books;
 
-    const matchesSearch =
-      book.title.toLowerCase().includes(search.toLowerCase()) ||
-      book.author.toLowerCase().includes(search.toLowerCase());
+    if (category !== "All") {
+      result = result.filter((book) => book.category === category);
+    }
 
-    let matchesPage = true;
+    if (search.trim()) {
+      const keyword = search.toLowerCase();
+      result = result.filter(
+        (book) =>
+          book.title.toLowerCase().includes(keyword) ||
+          book.author.toLowerCase().includes(keyword)
+      );
+    }
 
-    if (page === "My Library") matchesPage = library.includes(book.id);
-    if (page === "Favorites") matchesPage = favorites.includes(book.id);
-    if (page === "Reading List") matchesPage = readingList.includes(book.id);
-    if (page === "Completed") matchesPage = completed.includes(book.id);
-    if (page === "Currently Reading") matchesPage = reading === book.id;
+    if (page === "Favorites") {
+      result = result.filter((book) => data.favorites.includes(book.id));
+    } else if (page === "My Library") {
+      result = result.filter((book) => data.library.includes(book.id));
+    } else if (page === "Reading List") {
+      result = result.filter((book) => data.readingList.includes(book.id));
+    } else if (page === "Completed") {
+      result = result.filter((book) => data.completed.includes(book.id));
+    }
 
-    return matchesCategory && matchesSearch && matchesPage;
-  });
+    return result;
+  }, [category, search, page, data]);
 
-  const currentBook = books.find((book) => book.id === reading);
-  const completedPercent = Math.min(
-    100,
-    Math.round((completed.length / Math.max(goal, 1)) * 100)
+  function updateData(updates: Partial<AppData>) {
+    setData((current) => ({ ...current, ...updates }));
+  }
+
+  function addHistory(bookId: number, action: string) {
+    setData((current) => ({
+      ...current,
+      history: [
+        { bookId, date: today(), action },
+        ...current.history,
+      ].slice(0, 100),
+    }));
+  }
+
+  function toggleNumber(key: "library" | "favorites" | "readingList", id: number) {
+    setData((current) => {
+      const list = current[key];
+      const exists = list.includes(id);
+      return {
+        ...current,
+        [key]: exists ? list.filter((item) => item !== id) : [...list, id],
+      };
+    });
+  }
+
+  function openBook(book: Book) {
+    setSelectedBook(book);
+    setProgressInput(String(data.progress[book.id] ?? 0));
+    setReviewRating(String(data.reviews[book.id]?.rating ?? 5));
+    setReviewText(data.reviews[book.id]?.text ?? "");
+    setResensiText(data.resensi[book.id] ?? "");
+    setJournalText("");
+  }
+
+  function startReading(book: Book) {
+    setData((current) => ({
+      ...current,
+      library: current.library.includes(book.id)
+        ? current.library
+        : [...current.library, book.id],
+      readingList: current.readingList.filter((id) => id !== book.id),
+      completed: current.completed.filter((id) => id !== book.id),
+      progress: { ...current.progress, [book.id]: current.progress[book.id] ?? 0 },
+    }));
+    addHistory(book.id, "Mulai membaca");
+  }
+
+  function saveProgress(book: Book) {
+    const value = Math.max(0, Math.min(book.pages, Number(progressInput) || 0));
+    setData((current) => ({
+      ...current,
+      library: current.library.includes(book.id)
+        ? current.library
+        : [...current.library, book.id],
+      progress: { ...current.progress, [book.id]: value },
+    }));
+    addHistory(book.id, `Memperbarui progres menjadi halaman ${value}`);
+  }
+
+  function finishBook(book: Book) {
+    setData((current) => ({
+      ...current,
+      library: current.library.includes(book.id)
+        ? current.library
+        : [...current.library, book.id],
+      completed: current.completed.includes(book.id)
+        ? current.completed
+        : [...current.completed, book.id],
+      readingList: current.readingList.filter((id) => id !== book.id),
+      progress: { ...current.progress, [book.id]: book.pages },
+    }));
+    addHistory(book.id, "Menyelesaikan buku");
+  }
+
+  function saveReview(book: Book) {
+    setData((current) => ({
+      ...current,
+      reviews: {
+        ...current.reviews,
+        [book.id]: {
+          rating: Number(reviewRating),
+          text: reviewText.trim(),
+          date: today(),
+        },
+      },
+    }));
+  }
+
+  function saveResensi(book: Book) {
+    setData((current) => ({
+      ...current,
+      resensi: { ...current.resensi, [book.id]: resensiText.trim() },
+    }));
+  }
+
+  function saveJournal(book: Book) {
+    if (!journalText.trim()) return;
+    setData((current) => ({
+      ...current,
+      journal: {
+        ...current.journal,
+        [book.id]: [
+          { text: journalText.trim(), date: today() },
+          ...(current.journal[book.id] ?? []),
+        ],
+      },
+    }));
+    setJournalText("");
+  }
+
+  const activeBooks = books.filter(
+    (book) =>
+      data.library.includes(book.id) &&
+      !data.completed.includes(book.id) &&
+      (data.progress[book.id] ?? 0) > 0
   );
 
-  function record(bookId: number, action: string) {
-    setHistory((old) => [
-      { bookId, action, date: new Date().toLocaleDateString("id-ID") },
-      ...old
-    ]);
-  }
+  const totalPagesRead = Object.values(data.progress).reduce(
+    (total, value) => total + value,
+    0
+  );
 
-  function toggleItem(
-    id: number,
-    list: number[],
-    setter: (value: number[]) => void
-  ) {
-    setter(
-      list.includes(id)
-        ? list.filter((item) => item !== id)
-        : [...list, id]
-    );
-  }
-
-  function addToLibrary(id: number) {
-    if (!library.includes(id)) {
-      setLibrary((old) => [...old, id]);
-      record(id, "Ditambahkan ke My Library");
-    }
-  }
-
-  function startReading(id: number) {
-    addToLibrary(id);
-    setReading(id);
-    setProgress((old) => ({ ...old, [id]: old[id] ?? 0 }));
-    setReadingList((old) => old.filter((item) => item !== id));
-    record(id, "Mulai membaca");
-    setSelectedBook(null);
-    setPage("Currently Reading");
-  }
-
-  function finishReading(id: number) {
-    setCompleted((old) =>
-      old.includes(id) ? old : [...old, id]
-    );
-    setProgress((old) => ({ ...old, [id]: books.find((book) => book.id === id)?.pages ?? 0 }));
-    setReading(null);
-    record(id, "Menyelesaikan buku");
-  }
-
-  function saveReview(id: number) {
-    if (!reviewText.trim()) return;
-
-    setReviews((old) => [
-      {
-        bookId: id,
-        rating,
-        text: reviewText,
-        date: new Date().toLocaleDateString("id-ID")
-      },
-      ...old.filter((item) => item.bookId !== id)
-    ]);
-
-    record(id, "Menulis resensi buku");
-    setReviewText("");
-    setRating(5);
-    setSelectedBook(null);
-    setPage("Reviews");
-  }
-
-  function saveResensi(id: number) {
-    if (!resensiSummary.trim() || !resensiStrengths.trim() ||
-        !resensiWeaknesses.trim() || !resensiConclusion.trim()) return;
-
-    setResensi((old) => [
-      {
-        bookId: id,
-        summary: resensiSummary,
-        strengths: resensiStrengths,
-        weaknesses: resensiWeaknesses,
-        conclusion: resensiConclusion,
-        date: new Date().toLocaleDateString("id-ID")
-      },
-      ...old.filter((item) => item.bookId !== id)
-    ]);
-    record(id, "Menulis resensi buku");
-    setResensiSummary("");
-    setResensiStrengths("");
-    setResensiWeaknesses("");
-    setResensiConclusion("");
-    setSelectedBook(null);
-    setPage("Resensi");
-  }
-
-  function saveJournal(id: number) {
-    if (!journalNote.trim() && !journalQuote.trim()) return;
-    const entry: JournalEntry = {
-      id: Date.now(),
-      bookId: id,
-      date: new Date().toLocaleDateString("id-ID"),
-      pagesRead: Math.max(0, Math.min(
-        books.find((book) => book.id === id)?.pages ?? 0,
-        journalPages
-      )),
-      note: journalNote,
-      quote: journalQuote
-    };
-    setJournal((old) => [entry, ...old]);
-    if (entry.pagesRead > 0) {
-      setProgress((old) => ({
-        ...old,
-        [id]: Math.max(old[id] ?? 0, entry.pagesRead)
-      }));
-    }
-    record(id, "Menambahkan catatan reading journal");
-    setJournalPages(0);
-    setJournalNote("");
-    setJournalQuote("");
-    setSelectedBook(null);
-    setPage("Reading Journal");
-  }
-
-  function openPage(name: string) {
-    setPage(name);
-    setSelectedBook(null);
-    setSearch("");
-    setCategory("All Books");
-  }
-
-  function getBook(id: number) {
-    return books.find((book) => book.id === id);
-  }
-
-  function BookCard({ book }: { book: Book }) {
-    return (
-      <article className="book-card">
-        <button
-          className="book-cover-button"
-          onClick={() => setSelectedBook(book)}
-          aria-label={`Lihat detail ${book.title}`}
-        >
-          <div className={`book-cover cover-${book.color}`}>
-            <span className="cover-label">{book.category}</span>
-            <div className="cover-title">{book.cover}</div>
-            <span className="cover-author">{book.author}</span>
-            <span className="cover-decoration">✳</span>
-          </div>
-        </button>
-
-        <div className="book-information">
-          <button
-            className="book-title-button"
-            onClick={() => setSelectedBook(book)}
-          >
-            <span className="book-category">{book.category}</span>
-            <h3>{book.title}</h3>
-            <p>{book.author}</p>
-          </button>
-
-          <button
-            className={favorites.includes(book.id) ? "save-button saved" : "save-button"}
-            onClick={() => toggleItem(book.id, favorites, setFavorites)}
-            title="Add to Favorites"
-          >
-            {favorites.includes(book.id) ? "♥" : "♡"}
-          </button>
-        </div>
-      </article>
-    );
-  }
+  const navItems = [
+    { name: "Home", icon: "⌂" },
+    { name: "My Library", icon: "▤" },
+    { name: "Favorites", icon: "♡" },
+    { name: "Reading List", icon: "▧" },
+    { name: "Reading Tracker", icon: "◷" },
+    { name: "Reading History", icon: "↺" },
+    { name: "Reviews", icon: "✎" },
+    { name: "Resensi", icon: "▤" },
+    { name: "Reading Journal", icon: "▧" },
+    { name: "Completed", icon: "✓" },
+  ];
 
   return (
-    <main className="loon-app">
-      <nav className="navbar">
-        <button className="brand" onClick={() => openPage("Discover")}>
-          <span className="brand-icon">l.</span>
-          <span>loon<span className="brand-light">library</span></span>
-        </button>
-
-        <div className="nav-links">
-          <button onClick={() => openPage("Discover")}>Discover</button>
-          <button onClick={() => openPage("My Library")}>My Library</button>
-          <button onClick={() => openPage("Reading Tracker")}>Reading Tracker</button>
-          <button onClick={() => openPage("Reviews")}>Reviews</button>
+    <main className="app-shell">
+      <aside className="sidebar">
+        <div className="brand">
+          <div className="brand-mark">l.</div>
+          <div>
+            <h1>loon library</h1>
+            <p>a little space to grow</p>
+          </div>
         </div>
 
-        <button className="nav-button" onClick={() => openPage("My Library")}>
-          My Library ↗
-        </button>
-      </nav>
-
-      <div className="app-layout">
-        <aside className="sidebar">
-          <span className="sidebar-label">MENU</span>
-
-          {[
-            ["Discover", "⌕"],
-            ["My Library", "▤"],
-            ["Favorites", "♡"],
-            ["Reading List", "☷"],
-            ["Currently Reading", "◷"],
-            ["Completed", "✓"],
-            ["Reading Tracker", "▥"],
-            ["Reading History", "↺"],
-            ["Reviews", "✎"],
-            ["Resensi", "▧"],
-            ["Reading Journal", "✧"]
-          ].map(([name, icon]) => (
+        <div className="side-label">MENU</div>
+        <nav className="side-nav">
+          {navItems.map((item) => (
             <button
-              key={name}
-              className={page === name ? "sidebar-link selected" : "sidebar-link"}
-              onClick={() => openPage(name)}
+              key={item.name}
+              className={`nav-item ${page === item.name ? "active" : ""}`}
+              onClick={() => {
+                setPage(item.name);
+                setCategory("All");
+                setSearch("");
+              }}
             >
-              <span>{icon}</span>
-              {name}
-              {name === "Favorites" && favorites.length > 0 && (
-                <small>{favorites.length}</small>
-              )}
-              {name === "My Library" && library.length > 0 && (
-                <small>{library.length}</small>
-              )}
+              <span className="nav-icon">{item.icon}</span>
+              {item.name}
             </button>
           ))}
+        </nav>
 
-          <div className="sidebar-bottom">
-            <span className="sidebar-label">YOUR READING GOAL</span>
-            <strong>{completed.length} / {goal}</strong>
-            <div className="goal-mini">
-              <div style={{ width: `${completedPercent}%` }} />
+        <div className="sidebar-note">
+          <span>✿</span>
+          <p>Every page you read is a little step in your journey.</p>
+        </div>
+        <div className="sidebar-bottom">LOON LIBRARY · 2026</div>
+      </aside>
+
+      <section className="main-area">
+        <header className="topbar">
+          <div className="breadcrumb">Your space / <strong>{page}</strong></div>
+          <div className="topbar-note">A good day to read something new. ✿</div>
+        </header>
+
+        {page === "Home" && (
+          <>
+            <section className="hero">
+              <div className="hero-copy">
+                <span className="eyebrow">WELCOME TO YOUR READING SPACE</span>
+                <h2>Stories to read.<br /><em>Memories to keep.</em></h2>
+                <p>
+                  Temukan cerita baru, simpan buku favorit, dan nikmati setiap
+                  langkah dalam perjalanan membacamu.
+                </p>
+                <button className="primary-button" onClick={() => document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" })}>
+                  Explore collection <span>↗</span>
+                </button>
+              </div>
+              <div className="hero-art">
+                <div className="sun-shape" />
+                <div className="hero-book book-one">a little<br />book of<br />wonder</div>
+                <div className="hero-book book-two">the art of<br />slow living</div>
+                <div className="hero-flower">✿</div>
+                <div className="hero-caption">take your time,<br />turn a page.</div>
+              </div>
+            </section>
+
+            <section className="stats-grid">
+              <Stat label="My Library" value={data.library.length} detail="books saved" />
+              <Stat label="Favorites" value={data.favorites.length} detail="loved stories" />
+              <Stat label="Completed" value={data.completed.length} detail="books finished" />
+              <Stat label="Pages Read" value={totalPagesRead.toLocaleString("id-ID")} detail="pages recorded" />
+            </section>
+          </>
+        )}
+
+        {page === "Reading Tracker" && (
+          <section className="page-heading">
+            <span className="eyebrow">YOUR READING JOURNEY</span>
+            <h2>Reading <em>Tracker</em></h2>
+            <p>Pantau perkembangan membaca dari setiap buku yang sedang kamu baca.</p>
+            <div className="tracker-summary">
+              <div><strong>{activeBooks.length}</strong><span>Books in progress</span></div>
+              <div><strong>{totalPagesRead.toLocaleString("id-ID")}</strong><span>Total pages recorded</span></div>
+              <div><strong>{data.completed.length}</strong><span>Books completed</span></div>
             </div>
-            <p>Books completed this year</p>
-          </div>
-        </aside>
-
-        <div className="main-content">
-          {page === "Discover" && (
-            <>
-              <section className="hero">
-                <div className="hero-content">
-                  <span className="eyebrow">YOUR DIGITAL READING SPACE</span>
-                  <h1>A little space<br />for <em>big ideas.</em></h1>
-                  <p>
-                    Discover stories, explore new perspectives,
-                    and find your next favorite read.
-                  </p>
-                  <button
-                    className="primary-button"
-                    onClick={() =>
-                      document.getElementById("book-collection")
-                        ?.scrollIntoView({ behavior: "smooth" })
-                    }
-                  >
-                    Explore collection ↗
-                  </button>
-                </div>
-                <div className="hero-art">
-                  <div className="art-circle" />
-                  <div className="hero-book book-back">
-                    <span>THE ART OF</span>
-                    <strong>READING</strong>
-                    <small>DISCOVER SOMETHING NEW</small>
-                  </div>
-                  <div className="hero-book book-front">
-                    <span>LOON LIBRARY</span>
-                    <strong>Stories<br />to stay.</strong>
-                    <small>VOL. 01 — THE READING EDITION</small>
-                  </div>
-                </div>
-              </section>
-
-              <section className="collection-section" id="book-collection">
-                <div className="section-heading">
-                  <div>
-                    <span className="eyebrow">A WORLD OF STORIES</span>
-                    <h2>Find your next <em>read.</em></h2>
-                    <p>Explore our collection and discover new stories.</p>
-                  </div>
-                  <span className="book-count">{books.length} BOOKS</span>
-                </div>
-
-                <BookFilters
-                  search={search}
-                  setSearch={setSearch}
-                  category={category}
-                  setCategory={setCategory}
-                />
-
-                <div className="book-grid">
-                  {filteredBooks.map((book) => (
-                    <BookCard key={book.id} book={book} />
-                  ))}
-                </div>
-              </section>
-            </>
-          )}
-
-          {page !== "Discover" && page !== "Reading Tracker" &&
-            page !== "Reading History" && page !== "Reviews" &&
-            page !== "Resensi" && page !== "Reading Journal" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">YOUR PERSONAL READING SPACE</span>
-              <h2>{page === "My Library" ? "My little library." : page}</h2>
-              <p className="internal-description">
-                {page === "My Library" && "All the books you've collected in one place."}
-                {page === "Favorites" && "The stories that have your heart."}
-                {page === "Reading List" && "Books waiting for their turn to be read."}
-                {page === "Currently Reading" && "Pick up where you left off."}
-                {page === "Completed" && "Every finished book is another journey completed."}
-              </p>
-
-              <BookFilters
-                search={search}
-                setSearch={setSearch}
-                category={category}
-                setCategory={setCategory}
-              />
-
-              {filteredBooks.length ? (
-                <div className="book-grid">
-                  {filteredBooks.map((book) => (
-                    <BookCard key={book.id} book={book} />
-                  ))}
-                </div>
-              ) : (
-                <div className="empty-state">
-                  <span>✳</span>
-                  <h3>Nothing here just yet.</h3>
-                  <p>Explore the collection and add your first book.</p>
-                  <button className="primary-button" onClick={() => openPage("Discover")}>
-                    Discover books →
-                  </button>
-                </div>
-              )}
-            </section>
-          )}
-
-          {page === "Reading Tracker" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">YOUR READING JOURNEY</span>
-              <h2>Reading <em>tracker.</em></h2>
-              <p className="internal-description">
-                Keep track of your progress, goals, and reading achievements.
-              </p>
-
-              <div className="tracker-stats">
-                <div><strong>{library.length}</strong><span>Books collected</span></div>
-                <div><strong>{completed.length}</strong><span>Books completed</span></div>
-                <div><strong>{reading ? 1 : 0}</strong><span>Currently reading</span></div>
-                <div><strong>{readingList.length}</strong><span>Want to read</span></div>
-              </div>
-
-              <div className="goal-panel">
-                <span className="eyebrow">ANNUAL READING GOAL</span>
-                <h3>{completed.length} of {goal} books completed</h3>
-                <div className="goal-bar">
-                  <div style={{ width: `${completedPercent}%` }} />
-                </div>
-                <p>{completedPercent}% of your reading goal achieved.</p>
-                <label className="goal-input-label">
-                  Set your book target
-                  <input
-                    type="number"
-                    min="1"
-                    max="500"
-                    value={goal}
-                    onChange={(e) => setGoal(Math.max(1, Number(e.target.value) || 1))}
-                  />
-                </label>
-              </div>
-
-              {currentBook && (
-                <div className="progress-panel">
-                  <span className="eyebrow">CURRENTLY READING</span>
-                  <h3>{currentBook.title}</h3>
-                  <p>{currentBook.author} · {currentBook.pages} pages</p>
-                  <label>
-                    Halaman terakhir yang dibaca
-                    <input
-                      type="number"
-                      min="0"
-                      max={currentBook.pages}
-                      value={progress[currentBook.id] ?? 0}
-                      onChange={(e) => {
-                        const pages = Math.min(currentBook.pages, Math.max(0, Number(e.target.value) || 0));
-                        setProgress((old) => ({ ...old, [currentBook.id]: pages }));
-                      }}
-                    />
-                  </label>
-                  <p className="progress-percent">
-                    {Math.round(((progress[currentBook.id] ?? 0) / currentBook.pages) * 100)}% selesai
-                    · {progress[currentBook.id] ?? 0} dari {currentBook.pages} halaman
-                  </p>
-                  <button
-                    className="primary-button"
-                    onClick={() => finishReading(currentBook.id)}
-                  >
-                    Mark as completed ✓
-                  </button>
-                </div>
-              )}
-
-              {!currentBook && (
-                <div className="empty-state">
-                  <h3>No book in progress.</h3>
-                  <button className="primary-button" onClick={() => openPage("Discover")}>
-                    Find a book →
-                  </button>
-                </div>
-              )}
-            </section>
-          )}
-
-          {page === "Reading History" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">YOUR READING JOURNAL</span>
-              <h2>Reading <em>history.</em></h2>
-              <p className="internal-description">A record of your reading activities.</p>
-              <div className="history-list">
-                {history.length ? history.map((item, index) => {
-                  const book = getBook(item.bookId);
-                  if (!book) return null;
+            {activeBooks.length === 0 ? (
+              <EmptyState text="Belum ada progres membaca. Mulai membaca buku dari koleksi Loon Library." />
+            ) : (
+              <div className="tracker-list">
+                {activeBooks.map((book) => {
+                  const current = data.progress[book.id] ?? 0;
+                  const percent = Math.round((current / book.pages) * 100);
                   return (
-                    <div className="history-item" key={index}>
-                      <div>
-                        <strong>{book.title}</strong>
-                        <p>{item.action}</p>
+                    <article className="tracker-card" key={book.id}>
+                      <div className="mini-cover" style={{ background: book.cover }}>
+                        <span>{book.title}</span>
                       </div>
-                      <span>{item.date}</span>
-                      <button onClick={() => setSelectedBook(book)}>View ↗</button>
+                      <div className="tracker-info">
+                        <h3>{book.title}</h3>
+                        <p>{book.author}</p>
+                        <div className="progress-track"><div style={{ width: `${percent}%` }} /></div>
+                        <small>{current} of {book.pages} pages · {percent}%</small>
+                        <button className="text-button" onClick={() => openBook(book)}>Update progress ↗</button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        )}
+
+        {page === "Reading History" && (
+          <section className="page-heading">
+            <span className="eyebrow">LITTLE MILESTONES</span>
+            <h2>Reading <em>History</em></h2>
+            <p>Catatan perjalanan dan aktivitas membaca yang sudah kamu lakukan.</p>
+            {data.history.length === 0 ? (
+              <EmptyState text="Aktivitas membaca akan muncul di sini." />
+            ) : (
+              <div className="history-list">
+                {data.history.map((item, index) => {
+                  const book = books.find((b) => b.id === item.bookId);
+                  return (
+                    <div className="history-item" key={`${item.bookId}-${index}`}>
+                      <span className="history-dot">✿</span>
+                      <div><strong>{item.action}</strong><p>{book?.title ?? "Unknown book"} · {item.date}</p></div>
                     </div>
                   );
-                }) : (
-                  <div className="empty-state">
-                    <h3>Your story starts here.</h3>
-                    <p>Your reading activities will appear here.</p>
-                  </div>
-                )}
+                })}
               </div>
-            </section>
-          )}
+            )}
+          </section>
+        )}
 
-          {page === "Reviews" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">YOUR THOUGHTS & REFLECTIONS</span>
-              <h2>Book <em>reviews.</em></h2>
-              <p className="internal-description">All the reviews you've written.</p>
-              {reviews.length ? reviews.map((review) => {
-                const book = getBook(review.bookId);
+        {page === "Reviews" && (
+          <section className="page-heading">
+            <span className="eyebrow">YOUR THOUGHTS</span>
+            <h2>Book <em>Reviews</em></h2>
+            <p>Kumpulan penilaian dan pendapatmu setelah membaca buku.</p>
+            <div className="written-list">
+              {Object.entries(data.reviews).filter(([, review]) => review.text).length === 0 ? (
+                <EmptyState text="Belum ada review. Buka buku dan tuliskan pendapatmu." />
+              ) : Object.entries(data.reviews).map(([id, review]) => {
+                if (!review.text) return null;
+                const book = books.find((b) => b.id === Number(id));
                 if (!book) return null;
                 return (
-                  <article className="review-item" key={review.bookId}>
-                    <span>{book.category} · {review.date}</span>
+                  <article className="written-card" key={id}>
+                    <span className="eyebrow">{book.category}</span>
                     <h3>{book.title}</h3>
-                    <p className="review-stars">{"★".repeat(review.rating)}{"☆".repeat(5-review.rating)}</p>
+                    <div className="stars">{"★".repeat(review.rating)}{"☆".repeat(5 - review.rating)}</div>
                     <p>{review.text}</p>
-                    <button onClick={() => setSelectedBook(book)}>View book ↗</button>
+                    <small>{review.date}</small>
+                    <button className="text-button" onClick={() => openBook(book)}>Edit review ↗</button>
                   </article>
                 );
-              }) : (
-                <div className="empty-state">
-                  <h3>No reviews yet.</h3>
-                  <p>Open a book and write your first review.</p>
-                  <button className="primary-button" onClick={() => openPage("Discover")}>
-                    Discover books →
-                  </button>
-                </div>
-              )}
-            </section>
-          )}
+              })}
+            </div>
+          </section>
+        )}
 
-          {page === "Resensi" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">READING REFLECTIONS</span>
-              <h2>Resensi <em>buku.</em></h2>
-              <p className="internal-description">Kumpulan resensi dengan ringkasan, kelebihan, kekurangan, dan kesimpulan setiap buku.</p>
-              {resensi.length ? resensi.map((item) => {
-                const book = getBook(item.bookId);
-                if (!book) return null;
+        {page === "Resensi" && (
+          <section className="page-heading">
+            <span className="eyebrow">READ, REFLECT, WRITE</span>
+            <h2>Book <em>Resensi</em></h2>
+            <p>Simpan resensi buku yang sudah kamu baca dan pahami.</p>
+            <div className="written-list">
+              {Object.entries(data.resensi).filter(([, value]) => value).length === 0 ? (
+                <EmptyState text="Belum ada resensi. Pilih buku untuk mulai menulis." />
+              ) : Object.entries(data.resensi).map(([id, value]) => {
+                const book = books.find((b) => b.id === Number(id));
+                if (!book || !value) return null;
                 return (
-                  <article className="review-item" key={item.bookId}>
-                    <span>{book.category} · {item.date}</span>
+                  <article className="written-card" key={id}>
+                    <span className="eyebrow">BOOK RESENSI</span>
                     <h3>{book.title}</h3>
-                    <p><strong>Ringkasan:</strong> {item.summary}</p>
-                    <p><strong>Kelebihan:</strong> {item.strengths}</p>
-                    <p><strong>Kekurangan:</strong> {item.weaknesses}</p>
-                    <p><strong>Kesimpulan:</strong> {item.conclusion}</p>
-                    <button onClick={() => setSelectedBook(book)}>Buka buku ↗</button>
+                    <p>{value}</p>
+                    <button className="text-button" onClick={() => openBook(book)}>Edit resensi ↗</button>
                   </article>
                 );
-              }) : (
-                <div className="empty-state">
-                  <h3>Belum ada resensi.</h3>
-                  <p>Pilih buku dari Discover, lalu isi formulir resensi.</p>
-                  <button className="primary-button" onClick={() => openPage("Discover")}>Pilih buku →</button>
-                </div>
+              })}
+            </div>
+          </section>
+        )}
+
+        {page === "Reading Journal" && (
+          <section className="page-heading">
+            <span className="eyebrow">A PLACE FOR YOUR NOTES</span>
+            <h2>Reading <em>Journal</em></h2>
+            <p>Catatan kecil, kutipan, dan hal-hal yang ingin kamu ingat dari buku.</p>
+            <div className="written-list">
+              {Object.entries(data.journal).flatMap(([id, entries]) =>
+                entries.map((entry, index) => {
+                  const book = books.find((b) => b.id === Number(id));
+                  return (
+                    <article className="written-card journal-card" key={`${id}-${index}`}>
+                      <span className="eyebrow">{book?.title ?? "Reading note"}</span>
+                      <p>{entry.text}</p>
+                      <small>{entry.date}</small>
+                    </article>
+                  );
+                })
+              ).length === 0 ? (
+                <EmptyState text="Jurnalmu masih kosong. Mulai tulis catatan dari buku yang sedang dibaca." />
+              ) : Object.entries(data.journal).flatMap(([id, entries]) =>
+                entries.map((entry, index) => {
+                  const book = books.find((b) => b.id === Number(id));
+                  return (
+                    <article className="written-card journal-card" key={`${id}-${index}`}>
+                      <span className="eyebrow">{book?.title ?? "Reading note"}</span>
+                      <p>{entry.text}</p>
+                      <small>{entry.date}</small>
+                    </article>
+                  );
+                })
               )}
-            </section>
-          )}
+            </div>
+          </section>
+        )}
 
-          {page === "Reading Journal" && (
-            <section className="collection-section internal-page">
-              <span className="eyebrow">NOTES FROM YOUR READING JOURNEY</span>
-              <h2>Reading <em>journal.</em></h2>
-              <p className="internal-description">Catatan pribadi tentang bagian yang dibaca, kutipan favorit, dan hal yang kamu pikirkan.</p>
-              {journal.length ? journal.map((entry) => {
-                const book = getBook(entry.bookId);
-                if (!book) return null;
-                return (
-                  <article className="review-item" key={entry.id}>
-                    <span>{entry.date} · {book.title}</span>
-                    {entry.pagesRead > 0 && <p>Progress sampai halaman {entry.pagesRead} dari {book.pages}.</p>}
-                    {entry.quote && <p><strong>Kutipan:</strong> “{entry.quote}”</p>}
-                    {entry.note && <p>{entry.note}</p>}
-                  </article>
-                );
-              }) : (
-                <div className="empty-state">
-                  <h3>Jurnalmu masih kosong.</h3>
-                  <p>Buka detail buku untuk menambahkan catatan membaca pertamamu.</p>
-                  <button className="primary-button" onClick={() => openPage("Discover")}>Temukan buku →</button>
-                </div>
-              )}
-            </section>
-          )}
-        </div>
-      </div>
-
-      <footer className="footer">
-        <div className="footer-main">
-          <div className="brand">
-            <span className="brand-icon">l.</span>
-            <span>loon<span className="brand-light">library</span></span>
-          </div>
-          <p>A little space for big ideas.<br />A place for every curiosity.</p>
-        </div>
-        <div className="footer-bottom">
-          <span>© 2026 LOON LIBRARY</span>
-          <span>MADE FOR THE LOVE OF READING.</span>
-          <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            BACK TO TOP ↑
-          </button>
-        </div>
-      </footer>
-
-      {selectedBook && (
-        <div
-          className="modal-overlay"
-          onClick={() => setSelectedBook(null)}
-        >
-          <div className="book-modal" onClick={(e) => e.stopPropagation()}>
-            <button className="modal-close" onClick={() => setSelectedBook(null)}>
-              ×
-            </button>
-
-            <div className={`modal-cover cover-${selectedBook.color}`}>
-              <span>{selectedBook.category}</span>
-              <strong>{selectedBook.cover}</strong>
-              <small>{selectedBook.author}</small>
+        {page !== "Reading Tracker" &&
+          page !== "Reading History" &&
+          page !== "Reviews" &&
+          page !== "Resensi" &&
+          page !== "Reading Journal" && (
+          <section className="collection-section" id="collection">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">{page === "Home" ? "FIND YOUR NEXT READ" : "YOUR PERSONAL COLLECTION"}</span>
+                <h2>{page === "Home" ? <>Explore the <em>collection</em></> : <>{page} <em>books</em></>}</h2>
+                <p>
+                  {page === "Home"
+                    ? "A collection of stories, ideas, and little discoveries."
+                    : "Buku-buku yang tersimpan dalam ruang bacamu."}
+                </p>
+              </div>
+              <span className="book-count">{visibleBooks.length} BOOKS</span>
             </div>
 
-            <div className="modal-content">
-              <span className="eyebrow">BOOK DETAILS</span>
-              <h2>{selectedBook.title}</h2>
-              <p className="modal-author">By {selectedBook.author}</p>
-
-              <div className="book-metadata">
-                <span>{selectedBook.year} <small>YEAR</small></span>
-                <span>{selectedBook.pages} <small>PAGES</small></span>
-                <span>{selectedBook.category} <small>GENRE</small></span>
-              </div>
-
-              <h3>Synopsis</h3>
-              <p className="synopsis">{selectedBook.synopsis}</p>
-              {reading === selectedBook.id && (
-                <p className="progress-percent">
-                  Progress membaca: {Math.round(((progress[selectedBook.id] ?? 0) / selectedBook.pages) * 100)}%
-                  ({progress[selectedBook.id] ?? 0}/{selectedBook.pages} halaman)
-                </p>
-              )}
-
-              <div className="modal-actions">
-                <button className="primary-button" onClick={() => addToLibrary(selectedBook.id)}>
-                  {library.includes(selectedBook.id) ? "✓ In My Library" : "+ Add to Library"}
-                </button>
-                <button
-                  className="secondary-button"
-                  onClick={() => toggleItem(selectedBook.id, readingList, setReadingList)}
-                >
-                  {readingList.includes(selectedBook.id) ? "✓ In Reading List" : "+ Reading List"}
-                </button>
-                <button
-                  className="secondary-button"
-                  onClick={() => toggleItem(selectedBook.id, favorites, setFavorites)}
-                >
-                  {favorites.includes(selectedBook.id) ? "♥ Favorited" : "♡ Favorite"}
-                </button>
-                <button className="secondary-button" onClick={() => startReading(selectedBook.id)}>
-                  Start Reading →
-                </button>
-              </div>
-
-              <div className="review-form">
-                <h3>Write a book review</h3>
-                <p>Share your thoughts after reading this book.</p>
-                <div className="rating-select">
-                  {[1, 2, 3, 4, 5].map((number) => (
-                    <button
-                      key={number}
-                      onClick={() => setRating(number)}
-                      className={number <= rating ? "star-active" : ""}
-                    >
-                      ★
-                    </button>
-                  ))}
-                </div>
-                <textarea
-                  value={reviewText}
-                  onChange={(e) => setReviewText(e.target.value)}
-                  placeholder="What did you think about this book?"
-                  rows={4}
+            <div className="filter-row">
+              <div className="search-box">
+                <span>⌕</span>
+                <input
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder="Search a book or author..."
                 />
-                <button
-                  className="primary-button"
-                  disabled={!reviewText.trim()}
-                  onClick={() => saveReview(selectedBook.id)}
-                >
-                  Save Review →
-                </button>
               </div>
-
-              <div className="review-form">
-                <h3>Write a structured resensi</h3>
-                <p>Tulis resensi dengan empat bagian agar pendapatmu lebih terarah.</p>
-                <textarea value={resensiSummary} onChange={(e) => setResensiSummary(e.target.value)} placeholder="Ringkasan isi buku..." rows={3} />
-                <textarea value={resensiStrengths} onChange={(e) => setResensiStrengths(e.target.value)} placeholder="Kelebihan buku..." rows={2} />
-                <textarea value={resensiWeaknesses} onChange={(e) => setResensiWeaknesses(e.target.value)} placeholder="Kekurangan buku..." rows={2} />
-                <textarea value={resensiConclusion} onChange={(e) => setResensiConclusion(e.target.value)} placeholder="Kesimpulan dan rekomendasi..." rows={2} />
-                <button
-                  className="primary-button"
-                  disabled={!resensiSummary.trim() || !resensiStrengths.trim() || !resensiWeaknesses.trim() || !resensiConclusion.trim()}
-                  onClick={() => saveResensi(selectedBook.id)}
-                >
-                  Save Resensi →
-                </button>
+              <div className="category-list">
+                {categories.map((item) => (
+                  <button
+                    key={item}
+                    className={category === item ? "category active" : "category"}
+                    onClick={() => setCategory(item)}
+                  >
+                    {item}
+                  </button>
+                ))}
               </div>
+            </div>
 
-              <div className="review-form">
-                <h3>Reading journal</h3>
-                <p>Simpan catatan pribadi selama membaca buku ini.</p>
-                <label>Halaman terakhir yang dibaca</label>
+            {visibleBooks.length === 0 ? (
+              <EmptyState text="Belum ada buku di bagian ini. Coba pilih kategori lain atau cari judul buku." />
+            ) : (
+              <div className="book-grid">
+                {visibleBooks.map((book) => (
+                  <article className="book-card" key={book.id}>
+                    <div className="book-cover" style={{ background: book.cover }} onClick={() => openBook(book)}>
+                      <span className="cover-label">LOON LIBRARY</span>
+                      <strong>{book.title}</strong>
+                      <small>{book.author}</small>
+                      <span className="cover-decoration">✳</span>
+                    </div>
+                    <div className="book-details">
+                      <span className="book-category">{book.category}</span>
+                      <button className="book-title" onClick={() => openBook(book)}>{book.title}</button>
+                      <p>{book.author}</p>
+                      <div className="book-actions">
+                        <button className="small-button" onClick={() => openBook(book)}>View book ↗</button>
+                        <button
+                          className={`favorite-button ${data.favorites.includes(book.id) ? "favorited" : ""}`}
+                          aria-label="Toggle favorite"
+                          onClick={() => toggleNumber("favorites", book.id)}
+                        >
+                          {data.favorites.includes(book.id) ? "♥" : "♡"}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
+        <footer className="footer">
+          <span>loon library ✿</span>
+          <p>A little space for stories, ideas, and growth.</p>
+          <small>© 2026 Loon Library</small>
+        </footer>
+      </section>
+
+      {selectedBook && (
+        <div className="modal-backdrop" onClick={() => setSelectedBook(null)}>
+          <section className="book-modal" onClick={(event) => event.stopPropagation()}>
+            <button className="modal-close" onClick={() => setSelectedBook(null)}>×</button>
+            <div className="modal-top">
+              <div className="modal-cover" style={{ background: selectedBook.cover }}>
+                <span>LOON LIBRARY</span>
+                <strong>{selectedBook.title}</strong>
+                <small>{selectedBook.author}</small>
+                <b>✳</b>
+              </div>
+              <div className="modal-book-info">
+                <span className="eyebrow">{selectedBook.category}</span>
+                <h2>{selectedBook.title}</h2>
+                <p className="modal-author">by {selectedBook.author}</p>
+                <div className="book-meta">
+                  <span>{selectedBook.year}</span>
+                  <span>{selectedBook.pages} pages</span>
+                </div>
+                <h3>About this book</h3>
+                <p className="synopsis">{selectedBook.synopsis}</p>
+                <div className="modal-actions">
+                  <button className="primary-button" onClick={() => toggleNumber("library", selectedBook.id)}>
+                    {data.library.includes(selectedBook.id) ? "✓ In My Library" : "+ Add to Library"}
+                  </button>
+                  <button className="secondary-button" onClick={() => toggleNumber("readingList", selectedBook.id)}>
+                    {data.readingList.includes(selectedBook.id) ? "✓ In Reading List" : "+ Reading List"}
+                  </button>
+                  <button className="secondary-button" onClick={() => toggleNumber("favorites", selectedBook.id)}>
+                    {data.favorites.includes(selectedBook.id) ? "♥ Favorited" : "♡ Favorite"}
+                  </button>
+                </div>
+                <button className="text-button" onClick={() => startReading(selectedBook)}>Start reading ↗</button>
+              </div>
+            </div>
+
+            <div className="modal-divider" />
+
+            <section className="modal-section">
+              <span className="eyebrow">READING PROGRESS</span>
+              <h3>Where are you now?</h3>
+              <p className="section-hint">Masukkan halaman terakhir yang sudah kamu baca.</p>
+              <div className="progress-editor">
                 <input
                   type="number"
                   min="0"
                   max={selectedBook.pages}
-                  value={journalPages}
-                  onChange={(e) => setJournalPages(Math.min(selectedBook.pages, Math.max(0, Number(e.target.value) || 0)))}
-                  placeholder={`0–${selectedBook.pages}`}
+                  value={progressInput}
+                  onChange={(event) => setProgressInput(event.target.value)}
                 />
-                <textarea value={journalQuote} onChange={(e) => setJournalQuote(e.target.value)} placeholder="Kutipan atau bagian yang menarik (opsional)..." rows={2} />
-                <textarea value={journalNote} onChange={(e) => setJournalNote(e.target.value)} placeholder="Apa yang kamu pikirkan setelah membaca bagian ini?..." rows={4} />
-                <button
-                  className="primary-button"
-                  disabled={!journalNote.trim() && !journalQuote.trim()}
-                  onClick={() => saveJournal(selectedBook.id)}
-                >
-                  Save Journal Entry →
-                </button>
+                <span>/ {selectedBook.pages} pages</span>
+                <button className="small-button" onClick={() => saveProgress(selectedBook)}>Save progress</button>
               </div>
-            </div>
-          </div>
+              <div className="progress-track large">
+                <div style={{ width: `${Math.min(100, (Number(progressInput || 0) / selectedBook.pages) * 100)}%` }} />
+              </div>
+              <button className="text-button" onClick={() => finishBook(selectedBook)}>Mark as completed ✓</button>
+            </section>
+
+            <div className="modal-divider" />
+
+            <section className="modal-section">
+              <span className="eyebrow">YOUR REVIEW</span>
+              <h3>What did you think?</h3>
+              <label className="field-label">Rating</label>
+              <select value={reviewRating} onChange={(event) => setReviewRating(event.target.value)}>
+                {[5, 4, 3, 2, 1].map((number) => <option key={number} value={number}>{number} / 5 stars</option>)}
+              </select>
+              <label className="field-label">Your review</label>
+              <textarea value={reviewText} onChange={(event) => setReviewText(event.target.value)} placeholder="Tuliskan pendapatmu tentang buku ini..." rows={4} />
+              <button className="primary-button" onClick={() => saveReview(selectedBook)}>Save review</button>
+            </section>
+
+            <div className="modal-divider" />
+
+            <section className="modal-section">
+              <span className="eyebrow">BOOK RESENSI</span>
+              <h3>Write a resensi</h3>
+              <p className="section-hint">Tuliskan ringkasan, kelebihan, kekurangan, dan pendapatmu tentang buku.</p>
+              <textarea value={resensiText} onChange={(event) => setResensiText(event.target.value)} placeholder="Mulai tulis resensimu di sini..." rows={5} />
+              <button className="primary-button" onClick={() => saveResensi(selectedBook)}>Save resensi</button>
+            </section>
+
+            <div className="modal-divider" />
+
+            <section className="modal-section">
+              <span className="eyebrow">READING JOURNAL</span>
+              <h3>Keep a little note</h3>
+              <p className="section-hint">Simpan kutipan, pemikiran, atau hal menarik yang kamu temukan.</p>
+              <textarea value={journalText} onChange={(event) => setJournalText(event.target.value)} placeholder="What would you like to remember?" rows={3} />
+              <button className="primary-button" onClick={() => saveJournal(selectedBook)}>Save journal entry</button>
+              {(data.journal[selectedBook.id] ?? []).length > 0 && (
+                <div className="existing-notes">
+                  <strong>Your notes</strong>
+                  {(data.journal[selectedBook.id] ?? []).map((entry, index) => (
+                    <div className="note-entry" key={index}>
+                      <p>{entry.text}</p>
+                      <small>{entry.date}</small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          </section>
         </div>
       )}
     </main>
   );
 }
 
-function BookFilters({
-  search,
-  setSearch,
-  category,
-  setCategory
-}: {
-  search: string;
-  setSearch: (value: string) => void;
-  category: string;
-  setCategory: (value: string) => void;
-}) {
+function Stat({ label, value, detail }: { label: string; value: string | number; detail: string }) {
   return (
-    <>
-      <div className="search-area">
-        <div className="search-box">
-          <span>⌕</span>
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by title or author..."
-          />
-        </div>
-      </div>
-      <div className="category-list">
-        {categories.map((item) => (
-          <button
-            key={item}
-            className={category === item ? "category active-category" : "category"}
-            onClick={() => setCategory(item)}
-          >
-            {item}
-          </button>
-        ))}
-      </div>
-    </>
+    <article className="stat-card">
+      <span>{label}</span>
+      <strong>{value}</strong>
+      <small>{detail}</small>
+    </article>
   );
 }
-/* ===== LOON LIBRARY FIXES: BOOK CLICK + READING PROGRESS ===== */
-.book-card {
-  cursor: pointer;
-}
 
-.book-card:focus-visible {
-  outline: 2px solid #68836c;
-  outline-offset: 5px;
-}
-
-.book-progress-editor input[type="number"] {
-  display: block;
-  width: 100%;
-  max-width: 180px;
-  margin: 8px 0 15px;
-  padding: 11px 12px;
-  border: 1px solid #d9ddd1;
-  background: #fff;
-  color: #355440;
-  font: inherit;
-  font-size: 12px;
-  outline-color: #8eaa91;
-}
-
-.book-progress-editor .goal-bar {
-  margin: 12px 0 18px;
-}
-
-.book-progress-editor .secondary-button {
-  margin-top: 8px;
-  padding: 11px 14px;
-  font: inherit;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.review-form input[type="number"] {
-  display: block;
-  width: 100%;
-  max-width: 180px;
-  margin: 8px 0 15px;
-  padding: 11px 12px;
-  border: 1px solid #deded3;
-  background: #fff;
-  font: inherit;
-  font-size: 11px;
-  outline-color: #8eaa91;
-}
-
-.review-form label {
-  display: block;
-  margin: 12px 0 7px;
-  color: #777d72;
-  font-size: 10px;
+function EmptyState({ text }: { text: string }) {
+  return (
+    <div className="empty-state">
+      <span>✿</span>
+      <p>{text}</p>
+    </div>
+  );
 }
