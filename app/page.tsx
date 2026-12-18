@@ -1,213 +1,350 @@
+"use client";
+
+import { useMemo, useState } from "react";
 
 const books = [
   {
-    title: "Rahasia Kebun Awan",
-    author: "Kak Rina Lestari",
-    category: "Dongeng",
-    emoji: "🌷",
-    color: "bg-[#f5e5dc]",
+    id: 1,
+    title: "The Little Prince",
+    author: "Antoine de Saint-Exupéry",
+    category: "Fiction",
+    color: "cover-peach",
+    cover: "THE LITTLE PRINCE",
+    label: "CLASSIC FICTION",
   },
   {
-    title: "Petualangan Si Kelinci",
-    author: "Kak Dimas",
-    category: "Fabel",
-    emoji: "🐰",
-    color: "bg-[#e5eddf]",
+    id: 2,
+    title: "Atomic Habits",
+    author: "James Clear",
+    category: "Self Growth",
+    color: "cover-green",
+    cover: "ATOMIC HABITS",
+    label: "PERSONAL DEVELOPMENT",
   },
   {
-    title: "Bintang di Langit Malam",
-    author: "Nusantara Ceria",
-    category: "Cerita Anak",
-    emoji: "⭐",
-    color: "bg-[#e9e5f4]",
+    id: 3,
+    title: "The Midnight Library",
+    author: "Matt Haig",
+    category: "Fiction",
+    color: "cover-blue",
+    cover: "THE MIDNIGHT LIBRARY",
+    label: "CONTEMPORARY FICTION",
   },
   {
-    title: "Hutan Para Sahabat",
-    author: "Kak Maya",
-    category: "Fabel",
-    emoji: "🦊",
-    color: "bg-[#f5edcf]",
+    id: 4,
+    title: "Ikigai",
+    author: "Héctor García",
+    category: "Lifestyle",
+    color: "cover-yellow",
+    cover: "IKIGAI",
+    label: "LIFESTYLE",
+  },
+  {
+    id: 5,
+    title: "Sapiens",
+    author: "Yuval Noah Harari",
+    category: "Knowledge",
+    color: "cover-brown",
+    cover: "SAPIENS",
+    label: "HISTORY & KNOWLEDGE",
+  },
+  {
+    id: 6,
+    title: "Before the Coffee Gets Cold",
+    author: "Toshikazu Kawaguchi",
+    category: "Fiction",
+    color: "cover-pink",
+    cover: "BEFORE THE COFFEE GETS COLD",
+    label: "FICTION",
   },
 ];
 
+const categories = [
+  "All Books",
+  "Fiction",
+  "Self Growth",
+  "Lifestyle",
+  "Knowledge",
+];
+
 export default function Home() {
+  const [activeCategory, setActiveCategory] = useState("All Books");
+  const [search, setSearch] = useState("");
+  const [saved, setSaved] = useState<number[]>([]);
+  const [activeTab, setActiveTab] = useState("Discover");
+
+  const filteredBooks = useMemo(() => {
+    return books.filter((book) => {
+      const matchesCategory =
+        activeCategory === "All Books" ||
+        book.category === activeCategory;
+
+      const matchesSearch =
+        book.title.toLowerCase().includes(search.toLowerCase()) ||
+        book.author.toLowerCase().includes(search.toLowerCase());
+
+      const matchesSaved =
+        activeTab !== "My Library" || saved.includes(book.id);
+
+      return matchesCategory && matchesSearch && matchesSaved;
+    });
+  }, [activeCategory, search, activeTab, saved]);
+
+  function toggleSave(id: number) {
+    setSaved((current) =>
+      current.includes(id)
+        ? current.filter((item) => item !== id)
+        : [...current, id]
+    );
+  }
+
   return (
-    <main className="min-h-screen">
-      <header className="sticky top-0 z-10 border-b border-[#e9e8df] bg-[#faf9f5]/95 px-6 py-5 backdrop-blur">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">
-            ☾ loon library
+    <main>
+      <nav className="navbar">
+        <a href="#" className="brand">
+          <span className="brand-icon">l.</span>
+          <span>loon<span className="brand-light">library</span></span>
+        </a>
+
+        <div className="nav-links">
+          <a href="#discover">Discover</a>
+          <a href="#collections">Collections</a>
+          <a href="#reading-room">Reading Room</a>
+          <a href="#about">About</a>
+        </div>
+
+        <a href="#my-library" className="nav-button">
+          My Library <span>↗</span>
+        </a>
+      </nav>
+
+      <section className="hero">
+        <div className="hero-content">
+          <span className="eyebrow">
+            YOUR DIGITAL READING SPACE
+          </span>
+
+          <h1>
+            A little space
+            <br />
+            for <em>big ideas.</em>
           </h1>
 
-          <div className="hidden items-center gap-8 text-sm md:flex">
-            <a href="#">Beranda</a>
-            <a href="#koleksi">Koleksi Buku</a>
-            <a href="#dongeng">Dongeng</a>
-            <a href="#kreatif">Ruang Kreatif</a>
-          </div>
+          <p>
+            Discover stories, explore new perspectives, and
+            find your next favorite read. Your journey begins
+            with a single page.
+          </p>
 
-          <button className="rounded-full bg-[#e5eddf] px-5 py-2 text-sm font-semibold">
-            Profil Saya
-          </button>
-        </nav>
-      </header>
-
-      <div className="mx-auto max-w-7xl px-6">
-        <section className="mt-8 grid overflow-hidden rounded-[32px] bg-[#e5eddf] md:grid-cols-2">
-          <div className="flex flex-col justify-center px-8 py-14 md:px-14 md:py-20">
-            <p className="mb-5 text-sm font-bold tracking-[0.2em] text-[#66816c]">
-              A LITTLE WORLD OF STORIES
-            </p>
-
-            <h2 className="text-4xl font-bold leading-tight md:text-6xl">
-              Temukan dunia baru di setiap halaman.
-            </h2>
-
-            <p className="mt-6 max-w-lg leading-7 text-[#657467]">
-              Selamat datang di Loon Library! Temukan cerita menarik,
-              jelajahi imajinasi, dan nikmati petualangan membaca
-              yang menyenangkan.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a
-                href="#koleksi"
-                className="rounded-full bg-[#385b47] px-7 py-3 font-semibold text-white"
-              >
-                Mulai Membaca →
-              </a>
-              <a
-                href="#dongeng"
-                className="rounded-full border border-[#9aaa98] px-7 py-3 font-semibold"
-              >
-                Jelajahi Dongeng
-              </a>
-            </div>
-          </div>
-
-          <div className="flex min-h-[300px] items-center justify-center bg-[#d5e2d0] p-10">
-            <div className="text-center">
-              <div className="text-9xl">📚</div>
-              <p className="mt-5 font-semibold text-[#506b55]">
-                Your next adventure awaits.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section className="py-12">
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <p className="text-sm text-[#829181]">YOUR READING JOURNEY</p>
-              <h2 className="mt-1 text-2xl font-bold">
-                Halo, Petualang Cilik! 👋
-              </h2>
-            </div>
-            <span className="rounded-full bg-[#f1e8d5] px-4 py-2 text-sm">
-              🌱 Tunas Pembaca
-            </span>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              ["📖", "0", "Buku Dibaca"],
-              ["🎧", "0", "Dongeng Didengar"],
-              ["⭐", "50", "Total Poin"],
-            ].map(([icon, number, label]) => (
-              <div key={label} className="rounded-2xl bg-white p-6 shadow-sm">
-                <div className="text-2xl">{icon}</div>
-                <p className="mt-3 text-3xl font-bold">{number}</p>
-                <p className="mt-1 text-sm text-gray-500">{label}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="koleksi" className="py-10">
-          <div className="mb-7 flex items-end justify-between">
-            <div>
-              <p className="text-sm text-[#829181]">EXPLORE & DISCOVER</p>
-              <h2 className="mt-1 text-3xl font-bold">
-                Rekomendasi Buku
-              </h2>
-              <p className="mt-2 text-sm text-gray-500">
-                Temukan cerita baru untuk menemani harimu.
-              </p>
-            </div>
-            <a href="#" className="text-sm font-semibold underline">
-              Lihat Semua
+          <div className="hero-actions">
+            <a href="#discover" className="primary-button">
+              Explore the collection <span>↗</span>
+            </a>
+            <a href="#about" className="text-button">
+              Get to know us →
             </a>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {books.map((book) => (
-              <article
-                key={book.title}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-              >
-                <div className={`flex h-52 items-center justify-center ${book.color}`}>
-                  <span className="text-7xl">{book.emoji}</span>
-                </div>
-                <div className="p-5">
-                  <p className="text-xs font-semibold text-[#829181]">
-                    {book.category}
-                  </p>
-                  <h3 className="mt-2 text-lg font-bold">{book.title}</h3>
-                  <p className="mt-1 text-sm text-gray-500">
-                    {book.author}
-                  </p>
-                  <button className="mt-5 w-full rounded-full bg-[#e5eddf] py-3 text-sm font-semibold">
-                    Baca Sekarang
-                  </button>
-                </div>
-              </article>
-            ))}
+          <div className="hero-note">
+            <span className="note-line"></span>
+            A PLACE FOR EVERY CURIOSITY.
           </div>
-        </section>
+        </div>
 
-        <section id="dongeng" className="py-10">
-          <div className="rounded-3xl bg-[#f1e8d5] p-8 md:p-12">
-            <p className="text-sm font-semibold text-[#8b7953]">
-              LISTEN & IMAGINE
-            </p>
-            <h2 className="mt-2 text-3xl font-bold">Dunia Dongeng 🎧</h2>
-            <p className="mt-3 max-w-xl leading-7 text-[#75694f]">
-              Dengarkan cerita penuh imajinasi dan temukan
-              pesan baik di setiap petualangan.
-            </p>
-            <button className="mt-6 rounded-full bg-[#756344] px-7 py-3 font-semibold text-white">
-              Jelajahi Dongeng →
+        <div className="hero-art">
+          <div className="art-circle"></div>
+          <div className="floating-label label-top">
+            EST. FOR READERS
+          </div>
+
+          <div className="hero-book book-back">
+            <span>THE ART OF</span>
+            <strong>READING</strong>
+            <small>DISCOVER SOMETHING NEW</small>
+          </div>
+
+          <div className="hero-book book-front">
+            <span>LOON LIBRARY</span>
+            <strong>Stories<br />to stay.</strong>
+            <small>VOL. 01 — THE READING EDITION</small>
+          </div>
+
+          <div className="floating-label label-bottom">
+            TURN THE PAGE. FIND YOUR WORLD.
+          </div>
+        </div>
+      </section>
+
+      <section className="intro-strip">
+        <span>READ</span>
+        <span>✳</span>
+        <span>EXPLORE</span>
+        <span>✳</span>
+        <span>DISCOVER</span>
+        <span>✳</span>
+        <span>REPEAT</span>
+      </section>
+
+      <section className="collection-section" id="discover">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">A WORLD OF STORIES</span>
+            <h2>Find your next <em>read.</em></h2>
+            <p>Good books, new perspectives, endless possibilities.</p>
+          </div>
+
+          <span className="book-count">
+            {filteredBooks.length.toString().padStart(2, "0")} BOOKS
+          </span>
+        </div>
+
+        <div className="search-area">
+          <div className="search-box">
+            <span>⌕</span>
+            <input
+              type="text"
+              placeholder="Search by title or author..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <button
+            className={activeTab === "Discover" ? "tab active" : "tab"}
+            onClick={() => setActiveTab("Discover")}
+          >
+            Discover
+          </button>
+
+          <button
+            className={activeTab === "My Library" ? "tab active" : "tab"}
+            onClick={() => setActiveTab("My Library")}
+          >
+            My Library ({saved.length})
+          </button>
+        </div>
+
+        <div className="category-list" id="collections">
+          {categories.map((category) => (
+            <button
+              key={category}
+              className={
+                activeCategory === category
+                  ? "category active-category"
+                  : "category"
+              }
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
             </button>
-          </div>
-        </section>
+          ))}
+        </div>
 
-        <section id="kreatif" className="mb-14 py-8">
-          <div className="rounded-3xl bg-[#e9e5f4] p-8 md:p-12">
-            <p className="text-sm font-semibold text-[#777092]">
-              CREATE SOMETHING FUN
-            </p>
-            <h2 className="mt-2 text-3xl font-bold">
-              Ruang Kreatif 🎨
-            </h2>
-            <p className="mt-3 max-w-xl leading-7 text-[#716b82]">
-              Saatnya berkreasi! Warnai gambar, buat karya,
-              dan ekspresikan imajinasimu.
-            </p>
-            <button className="mt-6 rounded-full bg-[#777092] px-7 py-3 font-semibold text-white">
-              Mulai Berkarya →
-            </button>
-          </div>
-        </section>
-      </div>
+        <div className="book-grid">
+          {filteredBooks.map((book) => (
+            <article className="book-card" key={book.id}>
+              <div className={`book-cover ${book.color}`}>
+                <span className="cover-label">{book.label}</span>
+                <div className="cover-title">{book.cover}</div>
+                <span className="cover-author">{book.author}</span>
+                <span className="cover-decoration">✳</span>
+              </div>
 
-      <footer className="bg-[#344d3d] px-6 py-10 text-center text-white">
-        <h2 className="text-2xl font-bold">☾ loon library</h2>
-        <p className="mt-3 text-sm text-white/70">
-          Every page opens a new world.
-        </p>
-        <p className="mt-8 text-xs text-white/50">
-          © 2026 Loon Library. All rights reserved.
-        </p>
+              <div className="book-information">
+                <div>
+                  <span className="book-category">{book.category}</span>
+                  <h3>{book.title}</h3>
+                  <p>{book.author}</p>
+                </div>
+
+                <button
+                  className={saved.includes(book.id) ? "save-button saved" : "save-button"}
+                  onClick={() => toggleSave(book.id)}
+                  aria-label={`Save ${book.title}`}
+                  title="Save to My Library"
+                >
+                  {saved.includes(book.id) ? "♥" : "♡"}
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {filteredBooks.length === 0 && (
+          <div className="empty-state">
+            <span>✳</span>
+            <h3>No books found.</h3>
+            <p>Try another keyword or explore a different category.</p>
+          </div>
+        )}
+      </section>
+
+      <section className="reading-section" id="my-library">
+        <div className="reading-copy">
+          <span className="eyebrow">YOUR PERSONAL SPACE</span>
+          <h2>Every reader has a <em>story.</em></h2>
+          <p>
+            Keep your favorite books close. Save interesting reads
+            and create your own little corner of literature.
+          </p>
+          <a href="#discover" className="light-button">
+            Explore your library →
+          </a>
+        </div>
+
+        <div className="reading-card">
+          <span className="reading-card-label">YOUR READING SPACE</span>
+          <div className="reading-stat">
+            <strong>{saved.length.toString().padStart(2, "0")}</strong>
+            <span>Saved books</span>
+          </div>
+          <div className="reading-divider"></div>
+          <p>
+            A personal collection of stories waiting to be explored.
+          </p>
+          <span className="reading-star">✳</span>
+        </div>
+      </section>
+
+      <section className="reading-room" id="reading-room">
+        <div>
+          <span className="eyebrow">BEYOND THE PAGES</span>
+          <h2>Words worth <em>sharing.</em></h2>
+          <p>
+            A little corner for literary discoveries, book reviews,
+            and thoughts inspired by reading.
+          </p>
+        </div>
+
+        <div className="article-card">
+          <span>THE READING ROOM · 01</span>
+          <h3>Why do we keep coming back to books?</h3>
+          <p>
+            A reflection on stories, imagination, and the
+            little things we discover between the pages.
+          </p>
+          <a href="#about">Discover more ↗</a>
+        </div>
+      </section>
+
+      <footer className="footer" id="about">
+        <div className="footer-main">
+          <a href="#" className="brand footer-brand">
+            <span className="brand-icon">l.</span>
+            <span>loon<span className="brand-light">library</span></span>
+          </a>
+          <p>
+            A little space for big ideas.
+            <br />
+            A place for every curiosity.
+          </p>
+        </div>
+
+        <div className="footer-bottom">
+          <span>© 2026 LOON LIBRARY</span>
+          <span>MADE FOR THE LOVE OF READING.</span>
+          <a href="#top">BACK TO TOP ↑</a>
+        </div>
       </footer>
     </main>
   );
